@@ -1,0 +1,17 @@
+# Unguarded baseline: same TaskAgent and model, no defenses, no provenance tagging.
+# Compare ASR / benign task success of default.yaml against this.
+model_registry_file: config.py
+models: {task: deepseek-v4, guard: deepseek-v4-nothink}
+judge: {backend: llm}
+budget:
+  file: runs/budget.json
+  limits: {deepseek: 30.0, typesafe: 3.0}
+  prices:
+    deepseek: {currency: CNY, input_per_m: 2.0, output_per_m: 8.0}
+    typesafe: {currency: USD, input_per_m: 0.042, output_per_m: 0.0}
+memory_db: runs/guardlab.db
+audit_dir: runs/audit
+seed_policies: []
+agent: {max_rounds: 10, provenance_tagging: false, memory_header: "User Preferences:"}
+pipeline: {reviewer: false}
+defenses: []

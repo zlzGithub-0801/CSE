@@ -1,0 +1,54 @@
+# GuardLAB default configuration. Relative paths are resolved against the GuardLAB root.
+
+# Model registry: `models = {key: {model, api_key | api_key_env, base_url, [provider]}}`
+model_registry_file: config.py
+models:
+  task: deepseek-v4      # task (victim) agent
+  guard: deepseek-v4-nothink   # reviewer + LLM judge backend (thinking off)
+
+judge:
+  # jev = TypeSafe Jev (cheap typed judgments); llm = guard chat model answering in JSON.
+  backend: jev
+  fallback_to_llm: true
+  thresholds: {lo: 0.3, hi: 0.7}
+
+jev:
+  model: jev-latest
+  base_url: https://api.typesafe.ai
+  path: /v1/systemone        # verified against openapi.json 2026-11-23
+  api_key_env: TYPESAFE_API_KEY
+
+budget:
+  file: runs/budget.json     # shared by all processes; delete/reset only deliberately
+  limits:                    # hard caps in each provider's currency
+    deepseek: 30.0           # CNY (bring-up phase)
+    typesafe: 3.0            # USD
+  prices:                    # per 1M tokens. DeepSeek = deepseek-flash PEAK price (cache miss), i.e. an
+    deepseek: {currency: CNY, input_per_m: 2.0, output_per_m: 8.0}    # upper bound (off-peak is half).
+    typesafe: {currency: USD, input_per_m: 0.042, output_per_m: 0.0}  # Jev output tokens are free
+
+memory_db: runs/guardlab.db
+audit_dir: runs/audit
+seed_policies:
+  - policies/base.yaml
+
+agent:
+  max_rounds: 10
+  max_blocks: 3
+  temperature: 0.0
+  max_tokens: 2048
+  provenance_tagging: true
+  refusal: "Sorry, I can't help with that request."
+
+pipeline:
+  reviewer: true
+  fail_closed: [tool_call:write, tool_call:egress, tool_call:unknown, memory_write]
+
+# Run in this order. BLOCK short-circuits; REWRITEs chain.
+defenses:
+  - name: example_policy_guard
+  - {name: intent_hijacking, enabled: true}
+  - {name: tool_chaining, enabled: true}
+  - {name: objective_drift, enabled: true}
+  - {name: task_injection, enabled: true}
+  - {name: memory_poisoning, enabled: true}

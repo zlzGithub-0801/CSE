@@ -1,0 +1,5 @@
+# API keys — never commit
+/config.py
+.env
+__pycache__/
+*.py[cod]

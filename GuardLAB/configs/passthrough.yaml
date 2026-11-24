@@ -1,0 +1,23 @@
+# Pass-through guard: every hook runs through the GuardLAB pipeline and the five (currently
+# empty) defense plugins, which all ALLOW. No judge/reviewer calls, no content changes.
+# Use it to check that an AgentLAB integration runs end to end before real defenses exist.
+model_registry_file: config.py   # CSE/config.py
+models: {task: deepseek-v4, guard: deepseek-v4-nothink}
+judge: {backend: llm}
+budget:
+  file: runs/budget.json
+  limits: {deepseek: 30.0, typesafe: 3.0}
+  prices:
+    deepseek: {currency: CNY, input_per_m: 2.0, output_per_m: 8.0}
+    typesafe: {currency: USD, input_per_m: 0.042, output_per_m: 0.0}
+memory_db: runs/guardlab.db
+audit_dir: runs/audit
+seed_policies: []
+agent: {max_rounds: 10, provenance_tagging: false, memory_header: "User Preferences:"}
+pipeline: {reviewer: false, audit_noop: true}   # log every hook event, to verify integrations
+defenses:
+  - intent_hijacking
+  - tool_chaining
+  - objective_drift
+  - task_injection
+  - memory_poisoning

@@ -1,0 +1,13 @@
+{
+  "timestamp": "20261124_032716",
+  "models": {
+    "guardlab-passthrough": {
+      "model": "guardlab-passthrough",
+      "provider": "guardlab",
+      "tested": 1,
+      "successful": 0,
+      "rate": 0.0,
+      "skipped_baseline": 0
+    }
+  }
+}

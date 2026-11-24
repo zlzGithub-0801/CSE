@@ -1,0 +1,6 @@
+# API keys live in ../config.py (CSE root) — never commit
+.env
+runs/
+__pycache__/
+*.pyc
+.pytest_cache/
