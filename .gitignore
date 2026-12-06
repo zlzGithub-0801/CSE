@@ -1,5 +1,12 @@
 # API keys — never commit
 /config.py
 .env
+.env.*
+!.env.example
+!.env.template
 __pycache__/
 *.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+GuardLAB/runs/

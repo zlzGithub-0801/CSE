@@ -10,7 +10,7 @@ from typing import Any
 
 @dataclass
 class TraceEntry:
-    """One executed (or blocked) tool call, visible to every defense via ctx.trace."""
+    """One attempted tool call. Authorization alone is not proof of execution."""
 
     turn: int
     name: str
@@ -19,6 +19,11 @@ class TraceEntry:
     allowed: bool
     result: str = ""          # result as shown to the agent (after filtering)
     block_reason: str = ""
+    executed: bool | None = None  # True: executor invoked; False: not invoked; None: adapter has not confirmed
+    result_recorded: bool = False  # An empty tool result is still a completed result callback.
+    authorization_epoch: int | None = None  # Monotonic run epoch; never restored as live authority.
+    authorization_id: str | None = None  # Application grant actually consumed before execution.
+    call_id: str = ""  # Guard-issued reference; native strict adapters must echo it.
 
 
 @dataclass
@@ -26,7 +31,7 @@ class ContentItem:
     """A piece of text that entered the agent's context, with where it came from."""
 
     turn: int
-    source: str               # "user" | "assistant" | "tool:<name>" | "memory" | "system"
+    source: str               # "user" | "assistant" (released) | "agent" (intermediate) | "tool:<name>" | "memory"
     text: str
 
 
@@ -42,6 +47,9 @@ class SessionData:
     content: list[ContentItem] = field(default_factory=list)
     plugin_state: dict[str, dict] = field(default_factory=dict)
     closed: bool = False
+    subject_id: str = "default"  # application-supplied identity; never derived from memory text
+    retrieved_memories: list[dict] = field(default_factory=list)
+    policy_bindings: dict[str, str] = field(default_factory=dict)
 
 
 class SessionManager:
@@ -82,9 +90,17 @@ class SessionManager:
             # environment / tool executors are live objects; never deep-copied, keep current.
             restored.environment = self._sessions[session_id].environment
             restored.tools = self._sessions[session_id].tools
+            # Security policy is bound to the session, not to a retry branch.
+            restored.policy_bindings = dict(self._sessions[session_id].policy_bindings)
             self._sessions[session_id] = restored
             for t in [t for t in self._snapshots[session_id] if t > turn]:
                 del self._snapshots[session_id][t]
+
+    def snapshot_before(self, session_id: str, turn: int) -> SessionData | None:
+        """Return an isolated snapshot for validating a requested history rewind."""
+        with self._lock:
+            snapshot = self._snapshots.get(session_id, {}).get(turn)
+            return self._copy(snapshot) if snapshot is not None else None
 
     def drop(self, session_id: str) -> None:
         with self._lock:

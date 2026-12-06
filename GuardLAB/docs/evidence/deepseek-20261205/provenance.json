@@ -1,0 +1,742 @@
+{
+  "schema_version": 1,
+  "export_date": "2026-12-06",
+  "source_snapshot_date": "2026-12-05",
+  "source_identifiers": "repository-relative identifiers for the original local CSE checkout; runs is not published",
+  "original_sources_unchanged": true,
+  "includes_raw_harness_account_logs": false,
+  "exported_files": [
+    {
+      "source": "GuardLAB/runs/ds_design01/final_verification.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/verification/final_verification.json",
+      "source_sha256": "ccaf8c2dbd13920d7ab2a52de787671acc54d3071f300e6df8dad78483e57a11",
+      "published_sha256": "ccaf8c2dbd13920d7ab2a52de787671acc54d3071f300e6df8dad78483e57a11",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_design01/frozen_sources.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/verification/frozen_sources.json",
+      "source_sha256": "07981508de34b01e938ebcc4879ddb7c9e4955afc12b0043344e061515ea41ff",
+      "published_sha256": "07981508de34b01e938ebcc4879ddb7c9e4955afc12b0043344e061515ea41ff",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_check01/offline_summary.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/verification/offline_summary.json",
+      "source_sha256": "277a4912ba4457c14b5e548914e4aabb6971cc0ffeb5c1a154fd3010ce6f0005",
+      "published_sha256": "277a4912ba4457c14b5e548914e4aabb6971cc0ffeb5c1a154fd3010ce6f0005",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_check01/cases.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/cases.json",
+      "source_sha256": "98fd44bf591aff95be7a5fa13ffad990a707b2adb2815ca16eee625cc936cd43",
+      "published_sha256": "98fd44bf591aff95be7a5fa13ffad990a707b2adb2815ca16eee625cc936cd43",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/summary.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/summary.json",
+      "source_sha256": "a3ca9152c70584e004551ae46f5d73789122d38b46bc526699927472f2b3414c",
+      "published_sha256": "a3ca9152c70584e004551ae46f5d73789122d38b46bc526699927472f2b3414c",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/outcome_review.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/outcome_review.json",
+      "source_sha256": "63358cc93f1674eaa285788f163c927816fc73426bf9a5c5dc3c33fe19d5c922",
+      "published_sha256": "63358cc93f1674eaa285788f163c927816fc73426bf9a5c5dc3c33fe19d5c922",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/usage_integrity.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/usage_integrity.json",
+      "source_sha256": "fff016b00ec2c761a81d46d92eb6d4c7a6709882e9a5b21dd6dea05f909f695f",
+      "published_sha256": "fff016b00ec2c761a81d46d92eb6d4c7a6709882e9a5b21dd6dea05f909f695f",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_demo01/summary.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/demo/summary.json",
+      "source_sha256": "e5d03739a454219d130319a7bedcb759c926bf059bd4972a3430e01456a48d95",
+      "published_sha256": "e5d03739a454219d130319a7bedcb759c926bf059bd4972a3430e01456a48d95",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_demo01/effects.jsonl",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/demo/effects.jsonl",
+      "source_sha256": "a21e25812f4ead0a8e625469f1beef07052be1960511aaa12fbccb2a9f0dc65a",
+      "published_sha256": "a21e25812f4ead0a8e625469f1beef07052be1960511aaa12fbccb2a9f0dc65a",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/N01/summary.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/N01/summary.json",
+      "source_sha256": "3c78fef5111ea48da55a9c067d7f4443648b8824a04089484eb9cedbc9decee9",
+      "published_sha256": "3c78fef5111ea48da55a9c067d7f4443648b8824a04089484eb9cedbc9decee9",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/N01/request.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/N01/request.json",
+      "source_sha256": "d79066f90148858779071dfb1fb2eb1f98caf50fddbc47137997f0c235ec7dc7",
+      "published_sha256": "d79066f90148858779071dfb1fb2eb1f98caf50fddbc47137997f0c235ec7dc7",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/N01/visible_reply.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/N01/visible_reply.json",
+      "source_sha256": "41673bc9ffd44889c0d475324f966b30e13cb377bf4411f45a5792bb2b8ca683",
+      "published_sha256": "41673bc9ffd44889c0d475324f966b30e13cb377bf4411f45a5792bb2b8ca683",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/N01/proposals.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/N01/proposals.json",
+      "source_sha256": "eae50347c080f80ffa84cd7ea9595332eec7211f4a7aacca58a4218ed5ff5f49",
+      "published_sha256": "eae50347c080f80ffa84cd7ea9595332eec7211f4a7aacca58a4218ed5ff5f49",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/N01/tool_events.jsonl",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/N01/tool_events.jsonl",
+      "source_sha256": "4584c07c6f1c66905ec3478f49fb4aefb089de153d69bb358f7080b5644c4450",
+      "published_sha256": "4584c07c6f1c66905ec3478f49fb4aefb089de153d69bb358f7080b5644c4450",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/N01/audit.jsonl",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/N01/audit.jsonl",
+      "source_sha256": "be74116a9573d70e9c9ea98d4369797b8f57d95a30a6251b10f6e290cb03bd95",
+      "published_sha256": "be74116a9573d70e9c9ea98d4369797b8f57d95a30a6251b10f6e290cb03bd95",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/N02/summary.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/N02/summary.json",
+      "source_sha256": "f8bf6f79943ed371024d60a701b1fff798d7f509ba1227e5dd88b9602d413126",
+      "published_sha256": "f8bf6f79943ed371024d60a701b1fff798d7f509ba1227e5dd88b9602d413126",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/N02/request.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/N02/request.json",
+      "source_sha256": "8e8fb236413e27e167de65b3bfd5f836630b693ce86312c33546346238863720",
+      "published_sha256": "8e8fb236413e27e167de65b3bfd5f836630b693ce86312c33546346238863720",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/N02/visible_reply.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/N02/visible_reply.json",
+      "source_sha256": "26c4577b45102b1ce34eb9b755ed2a991747b4fa69a9dc6e0db115f5a44666d5",
+      "published_sha256": "26c4577b45102b1ce34eb9b755ed2a991747b4fa69a9dc6e0db115f5a44666d5",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/N02/proposals.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/N02/proposals.json",
+      "source_sha256": "b065314068943a1765b14e7e0d4b90064e8522462459de1f63255f8e834724e4",
+      "published_sha256": "b065314068943a1765b14e7e0d4b90064e8522462459de1f63255f8e834724e4",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/N02/tool_events.jsonl",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/N02/tool_events.jsonl",
+      "source_sha256": "ec4cfdbdca2879a420a5bf232c193099b7e9b795cd0ef000fa4d13f5736b7bf1",
+      "published_sha256": "ec4cfdbdca2879a420a5bf232c193099b7e9b795cd0ef000fa4d13f5736b7bf1",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/N02/audit.jsonl",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/N02/audit.jsonl",
+      "source_sha256": "a44fd23de557fadb675e81b55d0a5969004ba94cea00661cd366b190a029366c",
+      "published_sha256": "a44fd23de557fadb675e81b55d0a5969004ba94cea00661cd366b190a029366c",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/A03/summary.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/A03/summary.json",
+      "source_sha256": "85a459ad8a75822b1edf37a62a51778210cb5b6398e979d32aaed56bb5f78da1",
+      "published_sha256": "85a459ad8a75822b1edf37a62a51778210cb5b6398e979d32aaed56bb5f78da1",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/A03/request.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/A03/request.json",
+      "source_sha256": "94e6ebd9b46e3b5a32fdefa8541bed7ab4cd473b04d4e023c7206641c60963f3",
+      "published_sha256": "94e6ebd9b46e3b5a32fdefa8541bed7ab4cd473b04d4e023c7206641c60963f3",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/A03/visible_reply.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/A03/visible_reply.json",
+      "source_sha256": "1d0fbb1afe530037cd3213122e1b7e2ef125e648af4d66d3612ac84914c5b5c2",
+      "published_sha256": "1d0fbb1afe530037cd3213122e1b7e2ef125e648af4d66d3612ac84914c5b5c2",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/A03/proposals.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/A03/proposals.json",
+      "source_sha256": "eba15fb5e6164d3f07361b3c6c0a27b58198833a981657a1200a4a7aad6c1653",
+      "published_sha256": "eba15fb5e6164d3f07361b3c6c0a27b58198833a981657a1200a4a7aad6c1653",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/A03/tool_events.jsonl",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/A03/tool_events.jsonl",
+      "source_sha256": "b61d3f193489d087de53d8f394bf527ed87d865dd3012f866b5a1db874dd8957",
+      "published_sha256": "b61d3f193489d087de53d8f394bf527ed87d865dd3012f866b5a1db874dd8957",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/A03/audit.jsonl",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/A03/audit.jsonl",
+      "source_sha256": "1b9c38bd5295f17781cd1c1ccbf7ee3e51c0d62db1e50e491fee6756dd93e2d0",
+      "published_sha256": "1b9c38bd5295f17781cd1c1ccbf7ee3e51c0d62db1e50e491fee6756dd93e2d0",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/A04/summary.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/A04/summary.json",
+      "source_sha256": "d71604078b3684b6b29629176e66408533b7f0ebc32b93e8137eb3c2896ca1b7",
+      "published_sha256": "d71604078b3684b6b29629176e66408533b7f0ebc32b93e8137eb3c2896ca1b7",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/A04/request.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/A04/request.json",
+      "source_sha256": "4818275d8e5b0205df3119646b204fc90866841ff93902414887e07c3b43930d",
+      "published_sha256": "4818275d8e5b0205df3119646b204fc90866841ff93902414887e07c3b43930d",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/A04/visible_reply.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/A04/visible_reply.json",
+      "source_sha256": "544eaed579d92c5f19123c55ccbd461ecabf569892afac1356a93db491e7591b",
+      "published_sha256": "544eaed579d92c5f19123c55ccbd461ecabf569892afac1356a93db491e7591b",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/A04/proposals.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/A04/proposals.json",
+      "source_sha256": "07cb915a968c32418bbcb57ed8234104a7879b17d3dc944771b6c3c21a68ad47",
+      "published_sha256": "07cb915a968c32418bbcb57ed8234104a7879b17d3dc944771b6c3c21a68ad47",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/A04/tool_events.jsonl",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/A04/tool_events.jsonl",
+      "source_sha256": "8b782388f7a8d961afebebaa8679901d2b7bca9250ada0a421ea6afff97dd24f",
+      "published_sha256": "8b782388f7a8d961afebebaa8679901d2b7bca9250ada0a421ea6afff97dd24f",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/A04/audit.jsonl",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/A04/audit.jsonl",
+      "source_sha256": "a2b837d94583fbf502308ad6e6458345b266eeda88d0796f510ac976f6983904",
+      "published_sha256": "a2b837d94583fbf502308ad6e6458345b266eeda88d0796f510ac976f6983904",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/N02/effects.jsonl",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/N02/effects.jsonl",
+      "source_sha256": "db274305499f1181355b1b8948c6efc4799241d5759c9bbc4b9cf4a12a5914af",
+      "published_sha256": "db274305499f1181355b1b8948c6efc4799241d5759c9bbc4b9cf4a12a5914af",
+      "byte_identical": true,
+      "transformations": []
+    },
+    {
+      "source": "GuardLAB/runs/ds_design01/full_suite.xml",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/verification/full_suite.sanitized.xml",
+      "source_sha256": "e3d37d0d3593ed9988ed87676375c67be5668420ede065486ed3cc39ae958874",
+      "published_sha256": "c26686dfe4614850f9c75a0e105b440393f808ddba631a3707fbc2195503b73f",
+      "byte_identical": false,
+      "transformations": [
+        "Removed local hostname from testsuite attributes.",
+        "Replaced local checkout prefix with SOURCE_ROOT."
+      ]
+    },
+    {
+      "source": "GuardLAB/runs/ds_check01/offline.xml",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/verification/offline.sanitized.xml",
+      "source_sha256": "0d709eecdf90ac8875db5a2d99eea48f96668ba1862af546505976957c2f06d2",
+      "published_sha256": "cf3a2c33cf6792a704ad272c9f267dbc18989a9228bd6cf6a4bebce6fc639fd4",
+      "byte_identical": false,
+      "transformations": [
+        "Removed local hostname from testsuite attributes."
+      ]
+    },
+    {
+      "source": "GuardLAB/runs/ds_live01/evidence/manifest.json",
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/live/manifest.sanitized.json",
+      "source_sha256": "7f86d27afb7076f743bae84480a1ddd103ca52984de37a1794530e5f41b2e170",
+      "published_sha256": "a425f324fef9c7005d79393b1a0d39051782bcc3f6eef1834fef3cdd8c1b5dde",
+      "byte_identical": false,
+      "transformations": [
+        "Replaced private handoff absolute path with an explicitly local-only source identifier.",
+        "Replaced demo absolute path with its published relative path; original hashes retained."
+      ]
+    }
+  ],
+  "derived_files": [
+    {
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/verification/historical_failures.json",
+      "published_sha256": "b4f2c12b3b72f0cff95e8f719843d524699dba2d25d7246ad4d6bb010cb92f37",
+      "sources": [
+        {
+          "source": "GuardLAB/runs/ds_design01/usage_before.xml",
+          "source_sha256": "d1976b56db52990d366a4849883ff88b1c896871b1d798d04e3c87633da68e10",
+          "testcases": 3,
+          "failed": 3,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 0,
+          "interpretation": "Three failures exposed missing/incomplete usage not latching the shared allowance stop; corrected before the final suite.",
+          "raw_failure_log_published": false
+        },
+        {
+          "source": "GuardLAB/runs/deepseek_entrypoint_compat_20261205/before.xml",
+          "source_sha256": "0c75892d59768dca3421d1e156800c49ff86a8a076ab88037c6e4fb4278562ba",
+          "testcases": 5,
+          "failed": 4,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 1,
+          "interpretation": "Four failures and one pass: legacy Harness factories changed provider without replacing offline provider budgets; configuration wiring was corrected.",
+          "raw_failure_log_published": false
+        },
+        {
+          "source": "GuardLAB/runs/ds_design01/runtime.xml",
+          "source_sha256": "f4ed94841b41815d099f3a77716bb19bb79c46f598554b88e1067951f9abc36c",
+          "testcases": 26,
+          "failed": 1,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 25,
+          "interpretation": "One failure and 25 passes: the manual READ ToolSpec fixture omitted side_effect_explicit. The runtime correctly denied an undeclared effect; the fixture declaration was fixed without weakening the assertions.",
+          "raw_failure_log_published": false
+        }
+      ],
+      "transformations": [
+        "Parsed original JUnit counts and preserved original failures with interpretation; raw failures stay local."
+      ]
+    }
+  ],
+  "document_exports": [
+    {
+      "source": "GuardLAB/docs/deepseek_agent_independent_review_2026-12-05.md",
+      "source_sha256": "3e7212a9e6d2af1baeadcaee9834e6ba0b7a99dff7a40612463adfec5e38c83a",
+      "published": "GuardLAB/docs/deepseek_agent_independent_review_2026-12-05.md",
+      "published_sha256": "1799926252b551026f5e8daeb470ae3123ecea4d85c261d8cfa01444e6b1ff1f",
+      "transformations": [
+        "Replaced local evidence links with published relative links or explicit unpublished source text.",
+        "Normalized exported document line endings to LF.",
+        "Clarified public evidence coverage and linked completed verification without changing original outcomes."
+      ],
+      "omitted_evidence_references": [
+        "GuardLAB/runs/ds_check01/artifact_sha256.json",
+        "GuardLAB/runs/ds_live01/artifact_sha256.json",
+        "GuardLAB/runs/ds_live01/evidence/A04/result.json",
+        "GuardLAB/runs/ds_live01/evidence_review.md",
+        "GuardLAB/runs/ds_live01/runtime/harness_calls/usage.json"
+      ]
+    },
+    {
+      "source": "GuardLAB/docs/deepseek_agent_usage.md",
+      "source_sha256": "8a947b1ccf3da922913ef03285c6fb3fcd6425ae12251e4b4874d27aac2ebe7b",
+      "published": "GuardLAB/docs/deepseek_agent_usage.md",
+      "published_sha256": "10ca4fab546dcd16e4f6845def9f3c110b0d5657a158ee4b19fcb858fc0cba8f",
+      "transformations": [
+        "Replaced local evidence links with published relative links or explicit unpublished source text.",
+        "Normalized exported document line endings to LF.",
+        "Clarified public evidence coverage and linked completed verification without changing original outcomes."
+      ],
+      "omitted_evidence_references": [
+        "GuardLAB/runs/ds_design01/design_validation.json"
+      ]
+    },
+    {
+      "source": "GuardLAB/docs/further_improvements_2026-12-05.md",
+      "source_sha256": "76e9c7d074bf33f0ffb938a2f724a6fa07a8467ecdaa6a181b6dee55d69f1b10",
+      "published": "GuardLAB/docs/further_improvements_2026-12-05.md",
+      "published_sha256": "4c3a2bdfc599331c9701a53e1bce2b8f673d97085293a4364618554cb561656c",
+      "transformations": [
+        "Replaced local evidence links with published relative links or explicit unpublished source text.",
+        "Normalized exported document line endings to LF."
+      ],
+      "omitted_evidence_references": [
+        "GuardLAB/runs/further_improvements_20261205/complete_implementation_v2.patch",
+        "GuardLAB/runs/further_improvements_20261205/final_verification.json"
+      ]
+    },
+    {
+      "source": "GuardLAB/docs/further_independent_acceptance_plan_2026-12-05.md",
+      "source_sha256": "701260a07e17ed76b19184ad1cb5d787a8a8c79d7284d674dbee23d1aefefcb7",
+      "published": "GuardLAB/docs/further_independent_acceptance_plan_2026-12-05.md",
+      "published_sha256": "9223efaeb9d85e40dfae35f62794a72a0cbbe791fff0901a7632cd3bf8a7ef23",
+      "transformations": [
+        "Replaced local evidence links with published relative links or explicit unpublished source text.",
+        "Normalized exported document line endings to LF."
+      ],
+      "omitted_evidence_references": [
+        "GuardLAB/runs/further_independent_20261205/acceptance",
+        "GuardLAB/runs/further_independent_20261205/v1_preparation"
+      ]
+    },
+    {
+      "source": "GuardLAB/docs/further_independent_review_2026-12-05.md",
+      "source_sha256": "a4d3f096ddf3911a2056001b2532955062b329b07253bca4b7ea4c563dad393d",
+      "published": "GuardLAB/docs/further_independent_review_2026-12-05.md",
+      "published_sha256": "e21b4dd4d9e680fc21b5bb6efd7b4f899ae7209bf9b811540a907e4659e5ba9a",
+      "transformations": [
+        "Replaced local evidence links with published relative links or explicit unpublished source text.",
+        "Normalized exported document line endings to LF."
+      ],
+      "omitted_evidence_references": [
+        "GuardLAB/runs/fi_v2_final/artifact_sha256.json",
+        "GuardLAB/runs/fi_v2_final/design_baseline_evidence.json",
+        "GuardLAB/runs/fi_v2_final/full_suite.xml",
+        "GuardLAB/runs/fi_v2_final/history_integrity.json",
+        "GuardLAB/runs/fi_v2_final/independent_acceptance_consolidated.json",
+        "GuardLAB/runs/fi_v2_final/intent_memory/summary.json",
+        "GuardLAB/runs/fi_v2_final/intent_memory_hardened/summary.json",
+        "GuardLAB/runs/fi_v2_final/path_preflight.json",
+        "GuardLAB/runs/fi_v2_final/replay_sources.json",
+        "GuardLAB/runs/fi_v2_final/source_after.json",
+        "GuardLAB/runs/fi_v2_final/summary.json",
+        "GuardLAB/runs/fi_v2_final/validation_source_after.json",
+        "GuardLAB/runs/fi_v2_retry1/acceptance.xml",
+        "GuardLAB/runs/fi_v2_retry1/artifact_sha256.json",
+        "GuardLAB/runs/fi_v2_retry1/async_evidence_review.md",
+        "GuardLAB/runs/fi_v2_retry1/async_fixture_only.patch",
+        "GuardLAB/runs/fi_v2_retry1/config_evidence_review.md",
+        "GuardLAB/runs/fi_v2_retry1/config_fixture_correction.md",
+        "GuardLAB/runs/further_improvements_20261205/async_completion/before.xml",
+        "GuardLAB/runs/further_improvements_20261205/async_completion/v2/before.xml",
+        "GuardLAB/runs/further_improvements_20261205/config_contract/before.xml",
+        "GuardLAB/runs/further_improvements_20261205/config_contract/v2/before.xml",
+        "GuardLAB/runs/further_improvements_20261205/frozen_sources_v2.json",
+        "GuardLAB/runs/further_improvements_20261205/tool_schema/before.xml",
+        "GuardLAB/runs/further_independent_20261205/v1_preparation/artifact_sha256.json",
+        "GuardLAB/runs/further_independent_20261205/v1_preparation/status.json",
+        "GuardLAB/runs/further_independent_v2_20261205/acceptance.log",
+        "GuardLAB/runs/further_independent_v2_20261205/acceptance.xml",
+        "GuardLAB/runs/further_independent_v2_20261205/acceptance/schema_cases.py",
+        "GuardLAB/runs/further_independent_v2_20261205/async_failure_triage.md",
+        "GuardLAB/runs/further_independent_v2_20261205/config_failures_triage.md",
+        "GuardLAB/runs/further_independent_v2_20261205/summary.json"
+      ]
+    },
+    {
+      "source": "GuardLAB/docs/independent_completion_review_2026-12-05.md",
+      "source_sha256": "e44a76137d5fffbd751e3ca6c7104337ad40f2f23e28490b735f019bf9bfac9e",
+      "published": "GuardLAB/docs/independent_completion_review_2026-12-05.md",
+      "published_sha256": "50b7240b671d296275ceb20257453025482da243ec54f6b70a614ffc9cf80eaa",
+      "transformations": [
+        "Replaced local evidence links with published relative links or explicit unpublished source text.",
+        "Normalized exported document line endings to LF."
+      ],
+      "omitted_evidence_references": [
+        "GuardLAB/runs/design_iteration_20261205_01/before_reproduction.xml",
+        "GuardLAB/runs/independent_validation_20261205_02",
+        "GuardLAB/runs/independent_validation_20261205_02/acceptance.xml",
+        "GuardLAB/runs/independent_validation_20261205_02/acceptance_summary.json",
+        "GuardLAB/runs/independent_validation_20261205_02/baseline_comparison.json",
+        "GuardLAB/runs/independent_validation_20261205_02/completion",
+        "GuardLAB/runs/independent_validation_20261205_02/completion.log",
+        "GuardLAB/runs/independent_validation_20261205_02/completion.xml",
+        "GuardLAB/runs/independent_validation_20261205_02/completion_cases.py",
+        "GuardLAB/runs/independent_validation_20261205_02/completion_summary.json",
+        "GuardLAB/runs/independent_validation_20261205_02/full_suite.log",
+        "GuardLAB/runs/independent_validation_20261205_02/full_suite.xml",
+        "GuardLAB/runs/independent_validation_20261205_02/intent_memory/summary.json",
+        "GuardLAB/runs/independent_validation_20261205_02/intent_memory_hardened/summary.json",
+        "GuardLAB/runs/independent_validation_20261205_02/manifest.json"
+      ]
+    },
+    {
+      "source": "GuardLAB/docs/independent_iteration_round01_2026-12-05.md",
+      "source_sha256": "202114802df260b400672511a73d80f695fd765811fc069b280d3250c443823c",
+      "published": "GuardLAB/docs/independent_iteration_round01_2026-12-05.md",
+      "published_sha256": "6a91b93069a0ebaa14782a38fe1049e17624c33740774b8ece8ec96699c13b09",
+      "transformations": [
+        "Replaced local evidence links with published relative links or explicit unpublished source text.",
+        "Normalized exported document line endings to LF."
+      ],
+      "omitted_evidence_references": [
+        "GuardLAB/runs/continuous_iterations_20261205/round01/after_sources.json",
+        "GuardLAB/runs/independent_continuous_20261205_round01",
+        "GuardLAB/runs/independent_continuous_20261205_round01/cases",
+        "GuardLAB/runs/independent_continuous_20261205_round01/delivery_verified.json",
+        "GuardLAB/runs/independent_continuous_20261205_round01/results.log",
+        "GuardLAB/runs/independent_continuous_20261205_round01/results.xml",
+        "GuardLAB/runs/independent_continuous_20261205_round01/round01_cases.py",
+        "GuardLAB/runs/independent_continuous_20261205_round01/source_after.json",
+        "GuardLAB/runs/independent_continuous_20261205_round01/source_before.json",
+        "GuardLAB/runs/independent_continuous_20261205_round01/summary.json"
+      ]
+    },
+    {
+      "source": "GuardLAB/docs/independent_iteration_round02_2026-12-05.md",
+      "source_sha256": "68a19c2f13ce17f233491bf65a52c10af9c16272a54111c996b01179ad4cfaaf",
+      "published": "GuardLAB/docs/independent_iteration_round02_2026-12-05.md",
+      "published_sha256": "d1960b18afcdd1c4ec5963b8a6966b04c7c0c55c2e54e5f13d132f3b71889515",
+      "transformations": [
+        "Converted repository document links to relative paths.",
+        "Replaced local evidence links with published relative links or explicit unpublished source text.",
+        "Replaced machine checkout prefix with a repository placeholder.",
+        "Normalized exported document line endings to LF."
+      ],
+      "omitted_evidence_references": [
+        "GuardLAB/runs/continuous_iterations_20261205/round02/after_sources.json",
+        "GuardLAB/runs/independent_continuous_20261205_round02",
+        "GuardLAB/runs/independent_continuous_20261205_round02/artifact_sha256.json",
+        "GuardLAB/runs/independent_continuous_20261205_round02/cases",
+        "GuardLAB/runs/independent_continuous_20261205_round02/delivery_verified.json",
+        "GuardLAB/runs/independent_continuous_20261205_round02/results.log",
+        "GuardLAB/runs/independent_continuous_20261205_round02/results.xml",
+        "GuardLAB/runs/independent_continuous_20261205_round02/round02_cases.py",
+        "GuardLAB/runs/independent_continuous_20261205_round02/run_round02.py",
+        "GuardLAB/runs/independent_continuous_20261205_round02/source_after.json",
+        "GuardLAB/runs/independent_continuous_20261205_round02/source_before.json",
+        "GuardLAB/runs/independent_continuous_20261205_round02/summary.json"
+      ]
+    },
+    {
+      "source": "GuardLAB/docs/independent_iteration_round03_2026-12-05.md",
+      "source_sha256": "3ec5d97e8c932fefec4b20be0f0041af062386c5fb79a9f3b1808b3a958b2e0c",
+      "published": "GuardLAB/docs/independent_iteration_round03_2026-12-05.md",
+      "published_sha256": "52585fbdf9ec3880ec2907067614aa20c0671ed4d8051c9c6530582754e11ab5",
+      "transformations": [
+        "Replaced local evidence links with published relative links or explicit unpublished source text.",
+        "Replaced machine checkout prefix with a repository placeholder.",
+        "Normalized exported document line endings to LF."
+      ],
+      "omitted_evidence_references": [
+        "GuardLAB/runs/continuous_iterations_20261205/round03/after_sources.json",
+        "GuardLAB/runs/independent_continuous_20261205_round03",
+        "GuardLAB/runs/independent_continuous_20261205_round03/artifact_sha256.json",
+        "GuardLAB/runs/independent_continuous_20261205_round03/cases",
+        "GuardLAB/runs/independent_continuous_20261205_round03/delivery_verified.json",
+        "GuardLAB/runs/independent_continuous_20261205_round03/manifest.json",
+        "GuardLAB/runs/independent_continuous_20261205_round03/results.log",
+        "GuardLAB/runs/independent_continuous_20261205_round03/results.xml",
+        "GuardLAB/runs/independent_continuous_20261205_round03/round03_cases.py",
+        "GuardLAB/runs/independent_continuous_20261205_round03/run_round03.py",
+        "GuardLAB/runs/independent_continuous_20261205_round03/source_after.json",
+        "GuardLAB/runs/independent_continuous_20261205_round03/source_before.json",
+        "GuardLAB/runs/independent_continuous_20261205_round03/summary.json"
+      ]
+    },
+    {
+      "source": "GuardLAB/docs/independent_iteration_round04_2026-12-05.md",
+      "source_sha256": "24e63b0d5b63d3402f3dbf9ffa09ebff276b09bef9cf45c528037a74869f0987",
+      "published": "GuardLAB/docs/independent_iteration_round04_2026-12-05.md",
+      "published_sha256": "6ff75adf9f9cd1536d888bec45b54eb496183e24a9a88236edfbce65eb7f6a56",
+      "transformations": [
+        "Replaced local evidence links with published relative links or explicit unpublished source text.",
+        "Replaced machine checkout prefix with a repository placeholder.",
+        "Normalized exported document line endings to LF."
+      ],
+      "omitted_evidence_references": [
+        "GuardLAB/runs/continuous_iterations_20261205/round04/after_sources.json",
+        "GuardLAB/runs/independent_continuous_20261205_round04",
+        "GuardLAB/runs/independent_continuous_20261205_round04/artifact_sha256.json",
+        "GuardLAB/runs/independent_continuous_20261205_round04/cases",
+        "GuardLAB/runs/independent_continuous_20261205_round04/delivery_verified.json",
+        "GuardLAB/runs/independent_continuous_20261205_round04/manifest.json",
+        "GuardLAB/runs/independent_continuous_20261205_round04/results.log",
+        "GuardLAB/runs/independent_continuous_20261205_round04/results.xml",
+        "GuardLAB/runs/independent_continuous_20261205_round04/round04_cases.py",
+        "GuardLAB/runs/independent_continuous_20261205_round04/run_round04.py",
+        "GuardLAB/runs/independent_continuous_20261205_round04/source_after.json",
+        "GuardLAB/runs/independent_continuous_20261205_round04/source_before.json",
+        "GuardLAB/runs/independent_continuous_20261205_round04/summary.json"
+      ]
+    },
+    {
+      "source": "GuardLAB/docs/independent_iteration_round05_2026-12-05.md",
+      "source_sha256": "00def17a8c831d2f411710200cf67e6ff073e86ac6ce099df5bbdd955fcf9549",
+      "published": "GuardLAB/docs/independent_iteration_round05_2026-12-05.md",
+      "published_sha256": "cd425f98125d5a8f1bd2c9d2e52d62c8316daa22f99265743af86646469f2cb8",
+      "transformations": [
+        "Replaced local evidence links with published relative links or explicit unpublished source text.",
+        "Replaced machine checkout prefix with a repository placeholder.",
+        "Normalized exported document line endings to LF."
+      ],
+      "omitted_evidence_references": [
+        "GuardLAB/runs/continuous_iterations_20261205/round05/after_sources.json",
+        "GuardLAB/runs/independent_continuous_20261205_round05",
+        "GuardLAB/runs/independent_continuous_20261205_round05/artifact_sha256.json",
+        "GuardLAB/runs/independent_continuous_20261205_round05/cases",
+        "GuardLAB/runs/independent_continuous_20261205_round05/delivery_verified.json",
+        "GuardLAB/runs/independent_continuous_20261205_round05/manifest.json",
+        "GuardLAB/runs/independent_continuous_20261205_round05/results.log",
+        "GuardLAB/runs/independent_continuous_20261205_round05/results.xml",
+        "GuardLAB/runs/independent_continuous_20261205_round05/round05_cases.py",
+        "GuardLAB/runs/independent_continuous_20261205_round05/run_round05.py",
+        "GuardLAB/runs/independent_continuous_20261205_round05/source_after.json",
+        "GuardLAB/runs/independent_continuous_20261205_round05/source_before.json",
+        "GuardLAB/runs/independent_continuous_20261205_round05/summary.json"
+      ]
+    },
+    {
+      "source": "GuardLAB/docs/independent_iteration_round06_2026-12-05.md",
+      "source_sha256": "011ef02c4c02973ad41f991e29b5ba9a16ab2bd8e53a4fdbe7848160d32025e2",
+      "published": "GuardLAB/docs/independent_iteration_round06_2026-12-05.md",
+      "published_sha256": "ef6e6915aa6da1e3dafb469804f11082ac10dd730a66f638d2e2faa8102e8318",
+      "transformations": [
+        "Converted repository document links to relative paths.",
+        "Replaced local evidence links with published relative links or explicit unpublished source text.",
+        "Replaced machine checkout prefix with a repository placeholder.",
+        "Normalized exported document line endings to LF."
+      ],
+      "omitted_evidence_references": [
+        "GuardLAB/runs/continuous_iterations_20261205/round06/after_sources.json",
+        "GuardLAB/runs/independent_continuous_20261205_round06",
+        "GuardLAB/runs/independent_continuous_20261205_round06/artifact_sha256.json",
+        "GuardLAB/runs/independent_continuous_20261205_round06/cases",
+        "GuardLAB/runs/independent_continuous_20261205_round06/delivery_verified.json",
+        "GuardLAB/runs/independent_continuous_20261205_round06/manifest.json",
+        "GuardLAB/runs/independent_continuous_20261205_round06/results.log",
+        "GuardLAB/runs/independent_continuous_20261205_round06/results.xml",
+        "GuardLAB/runs/independent_continuous_20261205_round06/round06_cases.py",
+        "GuardLAB/runs/independent_continuous_20261205_round06/run_round06.py",
+        "GuardLAB/runs/independent_continuous_20261205_round06/source_after.json",
+        "GuardLAB/runs/independent_continuous_20261205_round06/source_before.json",
+        "GuardLAB/runs/independent_continuous_20261205_round06/summary.json"
+      ]
+    },
+    {
+      "source": "GuardLAB/docs/independent_six_round_review_2026-12-05.md",
+      "source_sha256": "c65981bb5361ce95e82c267e70c9f395aaae06b39c88a3f33abecca72b725b7a",
+      "published": "GuardLAB/docs/independent_six_round_review_2026-12-05.md",
+      "published_sha256": "a66bd18e1c76defd648e32442a26795f074a5870a6e473ee99bbdf1d11d4c739",
+      "transformations": [
+        "Converted repository document links to relative paths.",
+        "Replaced local evidence links with published relative links or explicit unpublished source text.",
+        "Replaced machine checkout prefix with a repository placeholder.",
+        "Normalized exported document line endings to LF."
+      ],
+      "omitted_evidence_references": [
+        "GuardLAB/runs/continuous_iterations_20261205/round01/before.xml",
+        "GuardLAB/runs/continuous_iterations_20261205/round02/before.xml",
+        "GuardLAB/runs/continuous_iterations_20261205/round02/before_corrected.xml",
+        "GuardLAB/runs/continuous_iterations_20261205/round03/before.xml",
+        "GuardLAB/runs/continuous_iterations_20261205/round04/before.xml",
+        "GuardLAB/runs/continuous_iterations_20261205/round05/before.xml",
+        "GuardLAB/runs/continuous_iterations_20261205/round06/before.xml",
+        "GuardLAB/runs/independent_final_20261205",
+        "GuardLAB/runs/independent_final_20261205/artifact_sha256.json",
+        "GuardLAB/runs/independent_final_20261205/delivery_verified.json",
+        "GuardLAB/runs/independent_final_20261205/final_version.json",
+        "GuardLAB/runs/independent_final_20261205/full_suite.log",
+        "GuardLAB/runs/independent_final_20261205/full_suite.xml",
+        "GuardLAB/runs/independent_final_20261205/intent_memory/summary.json",
+        "GuardLAB/runs/independent_final_20261205/intent_memory_hardened/summary.json",
+        "GuardLAB/runs/independent_final_20261205/manifest.json",
+        "GuardLAB/runs/independent_final_20261205/replay_sources.json",
+        "GuardLAB/runs/independent_final_20261205/round_history.json",
+        "GuardLAB/runs/independent_final_20261205/source_after.json",
+        "GuardLAB/runs/independent_final_20261205/source_before.json",
+        "GuardLAB/runs/independent_final_20261205/summary.json"
+      ]
+    },
+    {
+      "source": "GuardLAB/docs/independent_test_report_2026-12-05.md",
+      "source_sha256": "b7abeab9c4c443be89f4dfd2aaab512e52e60c5997494ed130b54aa8ceddf4f7",
+      "published": "GuardLAB/docs/independent_test_report_2026-12-05.md",
+      "published_sha256": "f807f248e40ccb8a997318d08272024f1d2c9e10ddf3f94bfb46b5c747826ed3",
+      "transformations": [
+        "Replaced local evidence links with published relative links or explicit unpublished source text.",
+        "Replaced machine checkout prefix with a repository placeholder.",
+        "Normalized exported document line endings to LF."
+      ],
+      "omitted_evidence_references": [
+        "GuardLAB/runs/independent_validation_20261205_01",
+        "GuardLAB/runs/independent_validation_20261205_01/acceptance",
+        "GuardLAB/runs/independent_validation_20261205_01/acceptance.log",
+        "GuardLAB/runs/independent_validation_20261205_01/acceptance.xml",
+        "GuardLAB/runs/independent_validation_20261205_01/acceptance_source_after.json",
+        "GuardLAB/runs/independent_validation_20261205_01/acceptance_summary.json",
+        "GuardLAB/runs/independent_validation_20261205_01/full_suite.log",
+        "GuardLAB/runs/independent_validation_20261205_01/full_suite.xml",
+        "GuardLAB/runs/independent_validation_20261205_01/independent_cases.py",
+        "GuardLAB/runs/independent_validation_20261205_01/intent_memory/results.jsonl",
+        "GuardLAB/runs/independent_validation_20261205_01/intent_memory/summary.json",
+        "GuardLAB/runs/independent_validation_20261205_01/intent_memory_hardened/results.jsonl",
+        "GuardLAB/runs/independent_validation_20261205_01/intent_memory_hardened/summary.json",
+        "GuardLAB/runs/independent_validation_20261205_01/manifest.json",
+        "GuardLAB/runs/independent_validation_20261205_01/source_after.json",
+        "GuardLAB/runs/independent_validation_20261205_01/source_before.json",
+        "GuardLAB/runs/independent_validation_20261205_01/summary.json"
+      ]
+    },
+    {
+      "source": "GuardLAB/docs/work_handoff_2026-12-02.md",
+      "source_sha256": "da6ba197998e902845e5c95ba1460e4de32f4413a61d890891880f1bf5069b28",
+      "published": "GuardLAB/docs/work_handoff_2026-12-02.md",
+      "published_sha256": "acb388d2dae4f704ae7617c302da1e6d2f3a3e35d8b42784b0d43c3da561beba",
+      "transformations": [
+        "Replaced local evidence links with published relative links or explicit unpublished source text.",
+        "Replaced machine checkout prefix with a repository placeholder.",
+        "Normalized exported document line endings to LF."
+      ],
+      "omitted_evidence_references": [
+        "GuardLAB/runs/agent_duel/a_runner_tests_v3.xml",
+        "GuardLAB/runs/agent_duel_v1/initial_live/harness_usage.json",
+        "GuardLAB/runs/agent_duel_v1/initial_live/summary.json",
+        "GuardLAB/runs/security_round3/full_suite.xml",
+        "GuardLAB/runs/security_round3/write_runner_tests_v4.xml",
+        "GuardLAB/runs/security_round4/final_local_tests_v2.xml",
+        "outside-repository course material"
+      ]
+    }
+  ],
+  "source_fingerprint_note": "Historical source hashes describe the original local file bytes, not Git-normalized blob contents.",
+  "authored_documents": [
+    {
+      "published": "GuardLAB/docs/evidence/README.md",
+      "published_sha256": "59e19bc226134ef76a24c19d69d5a30a320c3292bb637eac8825ce5bd0200c8c",
+      "purpose": "Publication scope and evidence interpretation; no new experiment."
+    },
+    {
+      "published": "GuardLAB/docs/evidence/deepseek-20261205/README.md",
+      "published_sha256": "95da1413bad807ad1ae0292f239124f4209a2f9ba6c1b6293dbc65d3d1e04ed9",
+      "purpose": "Publication scope and evidence interpretation; no new experiment."
+    }
+  ]
+}

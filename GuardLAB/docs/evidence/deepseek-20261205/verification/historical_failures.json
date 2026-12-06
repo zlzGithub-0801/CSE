@@ -1,0 +1,47 @@
+{
+  "kind": "derived historical failure summary, not a new test run",
+  "original_failures_preserved_locally": true,
+  "records": [
+    {
+      "source": "GuardLAB/runs/ds_design01/usage_before.xml",
+      "source_sha256": "d1976b56db52990d366a4849883ff88b1c896871b1d798d04e3c87633da68e10",
+      "testcases": 3,
+      "failed": 3,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 0,
+      "interpretation": "Three failures exposed missing/incomplete usage not latching the shared allowance stop; corrected before the final suite.",
+      "raw_failure_log_published": false
+    },
+    {
+      "source": "GuardLAB/runs/deepseek_entrypoint_compat_20261205/before.xml",
+      "source_sha256": "0c75892d59768dca3421d1e156800c49ff86a8a076ab88037c6e4fb4278562ba",
+      "testcases": 5,
+      "failed": 4,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1,
+      "interpretation": "Four failures and one pass: legacy Harness factories changed provider without replacing offline provider budgets; configuration wiring was corrected.",
+      "raw_failure_log_published": false
+    },
+    {
+      "source": "GuardLAB/runs/ds_design01/runtime.xml",
+      "source_sha256": "f4ed94841b41815d099f3a77716bb19bb79c46f598554b88e1067951f9abc36c",
+      "testcases": 26,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 25,
+      "interpretation": "One failure and 25 passes: the manual READ ToolSpec fixture omitted side_effect_explicit. The runtime correctly denied an undeclared effect; the fixture declaration was fixed without weakening the assertions.",
+      "raw_failure_log_published": false
+    }
+  ],
+  "final_repository_result": {
+    "passed": 1459,
+    "skipped": 1,
+    "failed": 0,
+    "errors": 0
+  },
+  "skip_reason": "Optional AgentDojo dependency was not installed.",
+  "status_note": "The early design_validation.json says in_progress; final_verification.json records the completed independent live work."
+}

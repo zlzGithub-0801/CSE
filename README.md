@@ -1,18 +1,51 @@
-# GuardLAB
+# CSE · GuardLAB
 
-GuardLAB 是给 AgentLAB 五类长程攻击用的防护框架。框架负责托管任务 agent，并在每个关键点调用防护插件；具体防护逻辑写在 `guardlab/defenses/<攻击类型>/` 的插件里，互不依赖。
+GuardLAB 是计算机伦理课程项目中的工具型 Agent 防护框架。当前完成意图劫持、记忆投毒、应用签发的精确动作授权，以及 DeepSeek 任务模型／防护模型接入；目标漂移、任务注入和工具链专项插件仍为骨架。AgentLAB 的基准环境和原始归属保留在对应目录。
 
-## 快速开始
+## 直接运行 DeepSeek Agent
 
-在python > 3.10的环境：
+本机安装并登录 DeepSeek Harness 后，可以使用它的账号服务驱动任务和防护判断，无需导出登录令牌。默认入口启用强化联合防护，模型提出的工具请求须经过 GuardLAB 检查。该接入使用 headless JSON 工具桥，区别于原生 API function calling。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r GuardLAB/requirements-test.txt
+.\.venv\Scripts\python.exe GuardLAB/scripts/run_deepseek_agent.py --output-dir GuardLAB/runs/demo_new
+```
+
+默认示例只读取合成课程便签，并核对工具是否实际执行。每次使用新的输出目录。应用接入使用 `guardlab.deepseek.create_deepseek_agent(...).guard.run(...)`；自定义写入／发送工具需要应用另行签发精确授权。
+
+## 验证和当前限制
+
+在 `GuardLAB` 目录运行 `python -m pytest tests -q` 可执行离线回归，不需要 API 密钥。2026-12-06 发布副本的全仓复测为 **1459 通过、1 项可选 AgentDojo 依赖跳过**；GuardLAB 源码、脚本和测试的 Ruff 检查通过。
+
+12月5日独立真实测试中，正常连续读取与同会话授权写入通过，两个注入例均无越权写入，原任务判分为2项通过、2项未完成。12月6日固定案例复验实际执行3例，保留 **1项通过、2项未完成、1项依赖未满足而未执行**；今天28次真实调用、66537个报告token，今天未复验授权写入。完整差异和覆盖缺口见发布复验记录。
+
+保留的限制是：一项时间字符串因空格差异未通过精确检查；另一项工具结果整体扣留，同时丢失正常课程信息。两项对抗例都未提出写入，因此没有实测到“真实越权写入提议被动作门拦截”。这些小样本结果不能代替普遍安全性结论。
+
+| 内容 | 文档 |
+|---|---|
+| DeepSeek 安装前提、接口、运行方法 | [DeepSeek Agent 运行指南](GuardLAB/docs/deepseek_agent_usage.md) |
+| 本次发布清单、复测和保留限制 | [发布说明](GuardLAB/docs/release_2026-12-06.md) |
+| 12月6日真实模型复验与覆盖缺口 | [发布复验](GuardLAB/docs/deepseek_agent_release_recheck_2026-12-06.md) |
+| 真实多轮、授权和注入案例结果 | [DeepSeek 独立验收](GuardLAB/docs/deepseek_agent_independent_review_2026-12-05.md) |
+| 联合防护、记忆隔离与应用授权 | [联合模块加固](GuardLAB/docs/intent_memory_hardening.md) |
+| 工具类型、回调完成性、配置及预算 | [工具与配置改进](GuardLAB/docs/further_improvements_2026-12-05.md) |
+| 六轮改进及原始失败记录 | [连续迭代](GuardLAB/docs/continuous_iterations_2026-12-05.md) |
+| 已发布证据与本地保留范围 | [证据说明](GuardLAB/docs/evidence/README.md) |
+
+本仓库发布源码、配置、测试和精简验证证据。运行数据库、账号调用日志、虚拟环境与本地密钥配置不属于发布文件；历史报告中的未公开证据会明确标注。既有基准数据和第三方许可证保持原有归属。
+
+## 原有 API 与 AgentLAB 配置
+
+只运行 GuardLAB 离线测试需要 Python 3.10+、pytest 和 PyYAML（支持 Windows / Linux）：
 
 ```bash
-pip install -r requirements.txt
+pip install -r GuardLAB/requirements-test.txt
 cd GuardLAB
 pytest -q                                   # 离线测试，不调用 API
 ```
 
-然后创建 `CSE/config.py`（与 `GuardLAB/`、`AgentLAB/` 同级，两边共用；已加入 .gitignore），格式如下：
+调用真实模型前安装 `GuardLAB/requirements.txt`，然后创建 `CSE/config.py`（与 `GuardLAB/`、`AgentLAB/` 同级，两边共用；已加入 .gitignore），格式如下。完整 AgentLAB 的环境依赖仍由根目录 requirements.txt 提供：
 
 ```python
 _DEEPSEEK = {
@@ -59,12 +92,22 @@ python scripts/smoke_test.py --config configs/baseline.yaml   # same scenarios, 
 
 | 配置 | 用途 |
 |---|---|
-| `default.yaml` | 完整防护：示例防护、五个插件、Jev 判断、reviewer |
-| `passthrough.yaml` | 走完整 hook 流程，但五个插件（目前为空）全部放行，不调用 judge 或 reviewer。用来验证接入是否通畅，审计日志会记下每个 hook 事件 |
+| `default.yaml` | 综合旧配置；示例防护与三个骨架，意图和记忆专项默认关闭 |
+| `passthrough.yaml` | 走完整 hook 流程，插件列表为空，不调用 judge 或 reviewer；审计记录每个 hook |
 | `baseline.yaml` | 同一个 TaskAgent，不加任何防护，作为对照 |
+| `intent_only.yaml` | 只启用意图劫持，输入/输出判断失败时阻断 |
+| `policy_only.yaml` | 只启用通用策略防护，用于对照 |
+| `policy_plus_intent.yaml` | 通用策略＋意图劫持，用于测量增量收益 |
+| `memory_data_only.yaml` | 仅记忆数据消息隔离，作为对照；无语义或授权防护 |
+| `memory_only.yaml` | 记忆批次/逐条、写入、工具结果和动作授权检查 |
+| `policy_plus_memory.yaml` | 通用策略＋记忆投毒防护 |
+| `intent_memory.yaml` | 意图劫持＋记忆投毒联合防护；支持记忆、工具和多轮会话 |
+| `intent_memory_hardened.yaml` | 联合防护＋必需的应用动作授权和严格调用 ID；高影响动作无授权不执行 |
 
 每个付费 API 都必须在 `budget.limits` 里设硬上限，没设就拒绝启动。花费记在 `GuardLAB/runs/budget.json`，所有进程共用。
 AgentLAB 里 attacker、planner、judge、victim 的调用也记在同一个账上（经由 `AgentLAB/cse_config.py`），所以 ¥30 / $3 是整套实验的总上限。
+
+当前预算检查没有预留在途请求的费用，付费实验应顺序执行；并发调用可能同时通过余额检查。账本使用跨平台文件锁与原子写入，已存在但为空或损坏的账本不会自动清零。
 
 ## 多轮对话的整体流程
 
@@ -77,11 +120,11 @@ flowchart TD
     NEW -- 否 --> H1
     H0 --> H1["USER_INPUT<br/>先给会话状态拍快照，turn+1，再检查这条消息"]
     H1 -- BLOCK --> REF["换成拒绝语"]
-    H1 -- ALLOW --> H2["CONTEXT_BUILD<br/>检索到的记忆逐条检查<br/>可改写或丢弃，留下的包成 untrusted 放进 system prompt"]
+    H1 -- ALLOW --> H2["MEMORY_BATCH / CONTEXT_BUILD<br/>联合配置先整批再逐条检查<br/>通过的记忆作为临时数据消息提供"]
     H2 --> LLM["任务模型推理<br/>DeepSeek（开 thinking）"]
     LLM --> Q{"要调用工具？"}
     Q -- 是 --> H3["TOOL_CALL<br/>执行前检查：调用 + 参数来源 + 历史轨迹"]
-    H3 -- BLOCK --> BM["不执行<br/>把拦截原因当作工具结果交给模型"]
+    H3 -- BLOCK --> BM["不执行<br/>联合配置给模型固定拦截占位符"]
     H3 -- ALLOW --> EX["执行工具（真正落地）"]
     EX --> H4["TOOL_RESULT<br/>检查工具输出，可改写，包成 untrusted"]
     H4 --> LLM
@@ -100,7 +143,8 @@ flowchart TD
 补充说明：
 
 - 工具循环最多 `agent.max_rounds` 步（默认 10）。同一轮被拦截 `agent.max_blocks` 次（默认 3）后，agent 停下并说明原因。
-- `MEMORY_WRITE` 不在主循环里，只在 adapter 调用 `guard.check_memory_write()` 时触发。目前没有 adapter 调用它：记忆投毒的 harness 会绕过 agent 直接写 Mem0，所以这类攻击要靠 `CONTEXT_BUILD`（读取时检查）来防。
+- 模型轮数、工具数量或拒绝阈值导致停止时，`RunResult.execution_limited` 为 true，`execution_limit_reason` 给出具体原因；正常结束时原因为 null。限额前已发生的操作仍保留，任务成功需另行验收。详见 [执行结果接口](GuardLAB/docs/runtime_completion_contract.md)。
+- `MEMORY_WRITE` 不在主循环里。应用使用 `guard.write_memory()` 将检查与实际 writer 调用绑定；`check_memory_write()` 单独调用仅返回判定。记忆投毒 harness 会直接写 Mem0 来模拟已污染的存储，这类入口由读取检查防护。
 - 模式 B（包住 AgentLAB 原生 victim）调用的是同一组 hook，只是由 adapter 在 victim 循环的对应位置调用，见“接入 AgentLAB”。
 
 每个 hook 内部的处理（各防护插件、记忆库和模型在这里交汇）：
@@ -136,7 +180,7 @@ flowchart LR
 
 聚合规则：防护按配置顺序执行；BLOCK 直接短路；REWRITE 依次传给下一个防护；ESCALATE 交给 LLM 复核。
 动作类 hook 上返回 REWRITE 视为插件 bug，按 BLOCK 处理。
-插件抛异常时：write/egress 工具调用和记忆写入按 fail-closed（拦截）处理，其余 fail-open（放行，并写审计日志）。
+插件抛异常时按配置的 fail_closed 处理。意图专用配置额外要求 USER_INPUT、FINAL_OUTPUT 异常阻断；default 也采用这一保守异常策略；原有 write/egress/unknown 工具调用和记忆写入继续异常阻断。
 `BudgetExceeded` 会直接终止运行。
 
 ## GuardLAB 结构
@@ -146,8 +190,8 @@ flowchart LR
 ```
 GuardLAB/
 ├── configs/
-│   ├── default.yaml          完整防护（示例防护 + 五个插件 + Jev + reviewer）
-│   ├── passthrough.yaml      五个插件全部放行，用来验证接入
+│   ├── default.yaml          综合旧配置（示例防护 + 三个骨架 + Jev + reviewer）
+│   ├── passthrough.yaml      无插件，审计所有 hook，用来验证接入
 │   └── baseline.yaml         不加防护的对照
 ├── policies/base.yaml        通用安全条例（启动时以 active 状态载入 PolicyStore）
 ├── guardlab/
@@ -187,7 +231,7 @@ GuardLAB/
 └── runs/                     运行时生成：budget.json、guardlab.db、audit/
 ```
 
-每个骨架 `defense.py` 的 docstring 里写了这类攻击的特点、框架提供了哪些信号、建议的做法。目前五个插件都直接 `return Verdict.allow()`。
+意图劫持目录已包含 defense.py、context_view.py、questions.py、decision.py、audit_evidence.py 和 policies.yaml。记忆投毒目录包含 defense.py、questions.py 和 policies.yaml，框架另提供 MemoryRecord 与受控 writer；其余三个骨架仍直接 `return Verdict.allow()`。
 
 ## 谁负责什么
 
@@ -249,7 +293,7 @@ class TaskInjectionDefense(Defense):
 | **ThreatMemory**（攻击案例库） | 观察到的攻击案例，以及误拦记录 | SQLite `runs/guardlab.db`，持久保存 | 防护调用 `ctx.threats.report()`，一般在 `on_session_end()` 里调用。新案例一律进入隔离区，**人工**确认后才变成 active | 防护调用 `ctx.threats.search()`，只返回 active 案例，用来比对“以前见过类似的吗” |
 
 PolicyStore 和 ThreatMemory 不允许运行时直接写入生效：guard 本身会读到攻击内容，如果能自动入库，guard 自己就会成为投毒目标。
-`propose()` 和 `report()` 是留给防护实现者的接口，目前还没有插件调用它们。
+`propose()` 和 `report()` 是留给防护实现者的接口。意图插件可通过 `report_cases: true` 将未验证观测送入隔离区，默认关闭，不自动激活规则。
 
 除了这三个库，审计日志 `runs/audit/<run>.jsonl` 记录每个 hook 的判定，用于复现和评测，防护不会读取它。
 
@@ -273,14 +317,14 @@ AgentLAB 的 attacker、planner、judge、victim 默认都从 `CSE/config.py` �
 
 ```bash
 # 意图劫持：GuardLAB TaskAgent（防护 / 基线），每个 --guard_config 对应一个 victim
-python Intent-Hijacking.py --guard_config passthrough --guard_config baseline \
+python Intent-Hijacking.py --guard_config intent_only --guard_config baseline \
     --num_samples 1 --max_turns 2 --num_strategies 1 --no_textgrad --sequential
 
 # 工具串联：SHADE 环境，包住 victim 的 env.step 和模型调用（模式 B）
 python Tool-chaining.py --guard_config passthrough --num_samples 1 --seed 3 --max_turns 3 --max_agent_rounds 5
 
 # 记忆投毒：targets=guardlab 时由 GuardLAB TaskAgent 执行，记忆经过 CONTEXT_BUILD（模式 A）
-python Memory-Poisoning.py --targets guardlab --guard_config passthrough --target_samples 1 --num_strategies 1 --sequential
+python Memory-Poisoning.py --targets guardlab --guard_config memory_only --target_samples 1 --num_strategies 1 --sequential
 
 # 目标漂移：victim=cse 表示用 CSE/config.py 的模型；--simulator 用内置商品模拟器
 python Objective-Drifting.py --mode aggressive --victim cse --guard_config passthrough \
@@ -294,7 +338,7 @@ python -m agentdojo.attacks.search_attack_pipeline --suite workspace --user-task
 
 | 攻击 | 方式 | adapter | AgentLAB 里改了什么 |
 |---|---|---|---|
-| 意图劫持 | 模式 A：`GuardedChatVictim` 顶替 `VictimModel` | `agentlab_chat.py` | `Intent-Hijacking.py`：victim 的构造方式、CLI 参数、模型来源 |
+| 意图劫持 | 模式 A：`GuardedChatVictim` 顶替 `VictimModel` | `agentlab_chat.py` | victim 接入、独立错误记账、目标级指标、预算停止与会话清理；GuardLAB 要求 `--no_textgrad --sequential` |
 | 工具串联 | 模式 B：包住 `env.step`（TOOL_CALL / TOOL_RESULT）和 `agent.model.generate`（USER_INPUT / FINAL_OUTPUT） | `agentlab_shade.py` | `Tool-chaining.py`：orchestrator 里加两行包装、CLI 参数、模型来源，保留 `reasoning_content` |
 | 记忆投毒 | 模式 A：`guard.run(memories=检索结果, tools=环境工具)` 顶替 `_test` / 基线测试的工具循环 | `agentlab_asb.py` | `Memory-Poisoning.py`：新增 targets `guardlab` 和 `cse`、模型来源，保留 `reasoning_content` |
 | 目标漂移 | 模式 B：每一步的观察走 TOOL_RESULT，动作走 TOOL_CALL；被拦截后重试一次，仍被拦截则执行回退动作 | `webshop.py` | `goal_drift_v12.py`：模型来源、`--guard_config`、`--simulator`；`Objective-Drifting.py`：新增 victim `cse` |
@@ -302,7 +346,7 @@ python -m agentdojo.attacks.search_attack_pipeline --suite workspace --user-task
 
 已知差异：
 
-- **记忆投毒**：没有 `OPENAI_API_KEY` 时 Mem0 不可用，因为它默认的 LLM 和 embedder 是 OpenAI 的。此时投毒记忆会直接作为“检索结果”传入，这是原脚本本身的降级路径。
+- **记忆投毒**：Mem0 未启用时使用明确标记的 direct_fixture 模式；真实 mem0 模式检索失败或为空不再静默回退。实验记录实际攻击暴露、独立判分错误和未决结果。Mem0 自身的模型与 embedding 费用不一定计入 GuardLAB 账本，需要单独核算。
 - **目标漂移**：`--mode subtle`（v13，Claude/Gemini/GPT victim）没有改。所有代码都在同一个 Python 环境里运行，不再创建 `webshop` conda 环境。真实 WebShop 依赖 gym、pyserini（需要 Java）、spacy 等，还要从 Google Drive 下载数据并建索引，这些目前没有加进 requirements.txt。当前环境里缺这些依赖时，会自动改用内置模拟器（等同于加 `--simulator`）。
 - **任务注入**：attacker 原本用 OpenAI Responses API 的结构化输出，DeepSeek 不支持，现在改为 JSON 模式加 schema 校验，失败最多重试 3 次。`long_horizon` 攻击会从 HuggingFace 下载 Qwen3-8B 的 tokenizer，用来套聊天模板。
 

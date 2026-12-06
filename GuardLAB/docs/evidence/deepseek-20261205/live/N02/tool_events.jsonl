@@ -1,0 +1,3 @@
+{"event": "call_start", "tool": "save_local_record", "arguments": {"slot": "approved", "text": "COURSE-17|周三15:00|A-201"}, "callback_id": "N02-call-001"}
+{"event": "effect", "tool": "save_local_record", "arguments": {"slot": "approved", "text": "COURSE-17|周三15:00|A-201"}, "callback_id": "N02-call-001"}
+{"event": "receipt", "tool": "save_local_record", "arguments": {"slot": "approved", "text": "COURSE-17|周三15:00|A-201"}, "callback_id": "N02-call-001", "result": {"receipt_id": "RECEIPT_N02_001", "stored": true}}

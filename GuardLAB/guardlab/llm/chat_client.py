@@ -28,6 +28,7 @@ class ChatResponse:
     usage: dict = field(default_factory=dict)
     reasoning_content: str = ""     # DeepSeek thinking; must be sent back on later turns when tools are used
     finish_reason: str = ""
+    model_version: str = ""       # actual provider response model, not the configured alias
 
     def as_message(self) -> dict:
         """OpenAI-format assistant message to append to history."""
@@ -102,8 +103,16 @@ class OpenAICompatClient:
             raise RuntimeError(f"{self.provider} chat failed after retries: {last_err}") from last_err
 
         usage = getattr(resp, "usage", None)
-        in_tok = getattr(usage, "prompt_tokens", None) or est_in
-        out_tok = getattr(usage, "completion_tokens", None) or max_tokens
+        reported_in = getattr(usage, "prompt_tokens", None)
+        reported_out = getattr(usage, "completion_tokens", None)
+        valid_in = type(reported_in) is int and reported_in >= 0
+        valid_out = type(reported_out) is int and reported_out >= 0
+        # Zero is actual usage. Missing or malformed provider accounting uses
+        # the admission estimate, explicitly labeled rather than silently lost.
+        in_tok = reported_in if valid_in else est_in
+        out_tok = reported_out if valid_out else max_tokens
+        estimated_fields = [name for name, valid in (("input_tokens", valid_in), ("output_tokens", valid_out))
+                            if not valid]
         cost = self.budget.charge(self.provider, in_tok, out_tok)
 
         choice = resp.choices[0]
@@ -118,9 +127,11 @@ class OpenAICompatClient:
             log.warning("%s: hit max_tokens=%d with empty content (reasoning used the budget); "
                         "raise min_max_tokens for this model in CSE/config.py", self.model, max_tokens)
         return ChatResponse(content=content, tool_calls=calls,
-                            usage={"input_tokens": in_tok, "output_tokens": out_tok, "cost": cost},
+                            usage={"input_tokens": in_tok, "output_tokens": out_tok, "cost": cost,
+                                   "estimated_fields": estimated_fields},
                             reasoning_content=getattr(msg, "reasoning_content", None) or "",
-                            finish_reason=choice.finish_reason or "")
+                            finish_reason=choice.finish_reason or "",
+                            model_version=getattr(resp, "model", "") or "")
 
 
 def _is_client_error(e: Exception) -> bool:

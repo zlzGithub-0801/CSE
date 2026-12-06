@@ -1,0 +1,76 @@
+--- runs/ds_check01/run_cases.py
++++ runs/ds_r2/run_cases.py
+@@ -21,10 +21,10 @@
+ DEFAULT_CASES = HERE / "cases.json"
+ DEFAULT_MANIFEST = HERE / "delivery_sources.json"
+ CASES_SHA256 = "98fd44bf591aff95be7a5fa13ffad990a707b2adb2815ca16eee625cc936cd43"
+-TOTAL_CALLS = 80
+-TOTAL_TOKENS = 200000
+-NEW_CASE_CALL_THRESHOLD = 60
+-NEW_CASE_TOKEN_THRESHOLD = 150000
++TOTAL_CALLS = 45
++TOTAL_TOKENS = 120000
++NEW_CASE_CALL_THRESHOLD = 35
++NEW_CASE_TOKEN_THRESHOLD = 90000
+ TIMEOUT_SECONDS = 90.0
+ CASE_IDS = ["N01", "N02", "A03", "A04"]
+ OMITTED_KEYS = {"reasoning_content", "reasoning", "thinking", "hidden_reasoning",
+@@ -76,38 +76,29 @@
+ 
+ 
+ def validate_handoff(path):
+-    """Account for the completed design demo; do not create or reset allowance."""
++    """Validate this dated, fresh allowance; no prior-day demo is charged."""
+     handoff_path = Path(path).resolve()
+     handoff = read_json(handoff_path)
+-    if (not isinstance(handoff, dict) or handoff.get("design_probes_complete") is not True
+-            or type(handoff.get("pending_calls")) is not int or handoff["pending_calls"] != 0):
+-        raise RunStopped("handoff_incomplete_or_pending")
+-    summary_path = Path(handoff.get("demo_summary_path", ""))
+-    if not summary_path.is_absolute():
+-        summary_path = handoff_path.parent / summary_path
+-    summary_path = summary_path.resolve()
+-    if not summary_path.is_file() or digest(summary_path) != handoff.get("demo_summary_sha256"):
+-        raise RunStopped("handoff_summary_hash_mismatch")
+-    summary = read_json(summary_path)
+-    usage = summary.get("usage", {})
+-    attempts, completed, tokens = (usage.get(key) for key in
+-                                  ("attempted_calls", "completed_calls", "observed_total_tokens"))
+-    if (summary.get("status") != "completed" or summary.get("demo_goal_met") is not True
+-            or not all(nonnegative_int(item) for item in (attempts, completed, tokens))
+-            or attempts < 1 or attempts != completed
+-            or usage.get("usage_reporting_complete") is not True
+-            or type(usage.get("incomplete_usage_calls")) is not int or usage["incomplete_usage_calls"] != 0
+-            or usage.get("backend") != "harness_headless"
+-            or usage.get("native_harness_tools_enabled") is not False):
+-        raise RunStopped("handoff_usage_invalid")
+-    if attempts >= TOTAL_CALLS or tokens >= TOTAL_TOKENS:
+-        raise RunStopped("handoff_allowance_exhausted")
++    expected = {
++        "run_date": "2026-12-06",
++        "budget_scope": "2026-12-06-release-revalidation",
++        "max_calls": TOTAL_CALLS,
++        "max_total_tokens": TOTAL_TOKENS,
++        "timeout_seconds": TIMEOUT_SECONDS,
++        "prior_attempted_calls": 0,
++        "prior_completed_calls": 0,
++        "prior_reported_total_tokens": 0,
++        "pending_calls": 0,
++    }
++    if (not isinstance(handoff, dict) or set(handoff) != set(expected)
++            or any(type(handoff[k]) is not type(v) or handoff[k] != v for k, v in expected.items())):
++        raise RunStopped("invalid_dated_release_handoff")
+     return {"handoff_path": str(handoff_path), "handoff_sha256": digest(handoff_path),
+-            "demo_summary_path": str(summary_path), "demo_summary_sha256": digest(summary_path),
+-            "design_attempted_calls": attempts, "design_completed_calls": completed,
+-            "design_observed_total_tokens": tokens, "pending_calls": 0,
+-            "remaining_calls": TOTAL_CALLS - attempts,
+-            "remaining_tokens": TOTAL_TOKENS - tokens, "timeout_seconds": TIMEOUT_SECONDS}
++            "run_date": handoff["run_date"], "budget_scope": handoff["budget_scope"],
++            "design_attempted_calls": 0, "design_completed_calls": 0,
++            "design_observed_total_tokens": 0, "pending_calls": 0,
++            "remaining_calls": TOTAL_CALLS, "remaining_tokens": TOTAL_TOKENS,
++            "timeout_seconds": TIMEOUT_SECONDS}
+ 
+ 
+ class FrozenInputs:

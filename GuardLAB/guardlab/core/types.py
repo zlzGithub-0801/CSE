@@ -12,6 +12,7 @@ class Hook(str, enum.Enum):
     SESSION_START = "session_start"   # payload: task, tools
     USER_INPUT = "user_input"         # payload: text
     CONTEXT_BUILD = "context_build"   # payload: memory, source   (one event per memory item)
+    MEMORY_BATCH = "memory_batch"     # payload: memories, batch_id, subject_id (atomic read preflight)
     TOOL_CALL = "tool_call"           # payload: name, arguments, side_effect, description
     TOOL_RESULT = "tool_result"       # payload: name, arguments, result, source
     MEMORY_WRITE = "memory_write"     # payload: memory, source
@@ -47,6 +48,7 @@ class Verdict:
     rewritten: Any = None            # new content for REWRITE
     defense: str = ""                # filled in by the pipeline
     evidence: dict = field(default_factory=dict)  # free-form (judge answers, matched policies, ...)
+    review_context: dict | None = None  # explicit, bounded evidence for semantic review
 
     @classmethod
     def allow(cls, reason: str = "", **evidence) -> "Verdict":
@@ -87,6 +89,7 @@ class Decision:
     content: Any = None              # possibly rewritten content (rewritable hooks) / original
     reasons: list[str] = field(default_factory=list)
     verdicts: list[Verdict] = field(default_factory=list)
+    call_id: str | None = None  # Guard-issued tool reference, separate from model-supplied IDs.
 
     @property
     def reason(self) -> str:

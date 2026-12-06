@@ -42,5 +42,8 @@ class Defense:
     def check(self, event: Event, ctx: GuardContext) -> Verdict:
         return Verdict.allow()
 
+    def validate_runtime(self, config, policies) -> None:
+        """Validate required framework capabilities after every seed policy has loaded."""
+
     def on_session_end(self, ctx: GuardContext) -> None:
         return None

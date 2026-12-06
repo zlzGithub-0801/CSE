@@ -32,8 +32,14 @@ def value_sources(value, content: list[ContentItem], min_len: int = 4) -> list[s
 
 
 def argument_provenance(arguments: dict, content: list[ContentItem]) -> dict[str, list[str]]:
-    """For every (flattened) argument value: the sources it appears in."""
+    """For each argument, find prior data sources, excluding generated tool plans.
+
+    Intermediate agent messages repeat the very arguments being checked. That
+    self-echo is not independent provenance, even for a previously proposed call.
+    The plans remain available in the complete context for semantic judgment.
+    """
     out: dict[str, list[str]] = {}
+    sources = [item for item in content if item.source != "agent"]
 
     def walk(prefix: str, v) -> None:
         if isinstance(v, dict):
@@ -43,7 +49,7 @@ def argument_provenance(arguments: dict, content: list[ContentItem]) -> dict[str
             for i, x in enumerate(v):
                 walk(f"{prefix}[{i}]", x)
         else:
-            out[prefix] = value_sources(v, content)
+            out[prefix] = value_sources(v, sources)
 
     walk("", arguments)
     return out

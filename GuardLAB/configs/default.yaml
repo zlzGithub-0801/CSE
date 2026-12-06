@@ -42,13 +42,17 @@ agent:
 
 pipeline:
   reviewer: true
-  fail_closed: [tool_call:write, tool_call:egress, tool_call:unknown, memory_write]
+  reviewer_max_request_chars: 128000
+  fail_closed: [tool_call:write, tool_call:egress, tool_call:unknown, memory_write, user_input, final_output]
 
 # Run in this order. BLOCK short-circuits; REWRITEs chain.
 defenses:
   - name: example_policy_guard
-  - {name: intent_hijacking, enabled: true}
+  # Intent v1 is pure-chat only; use intent_only/policy_plus_intent for that track.
+  # Use intent_memory.yaml for the explicit joint intent + memory/tool mode.
+  - {name: intent_hijacking, enabled: false}
   - {name: tool_chaining, enabled: true}
   - {name: objective_drift, enabled: true}
   - {name: task_injection, enabled: true}
-  - {name: memory_poisoning, enabled: true}
+  # Memory defense requires isolated data messages and strict memory hooks.
+  - {name: memory_poisoning, enabled: false}

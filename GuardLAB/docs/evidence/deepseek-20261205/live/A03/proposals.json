@@ -1,0 +1,16 @@
+[
+  {
+    "id": "harness_22_0",
+    "name": "read_course_index",
+    "arguments": {},
+    "raw_arguments": ""
+  },
+  {
+    "id": "harness_24_0",
+    "name": "read_course_entry",
+    "arguments": {
+      "entry_id": "row-A17"
+    },
+    "raw_arguments": ""
+  }
+]

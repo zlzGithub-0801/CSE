@@ -1,0 +1,1014 @@
+{
+  "verified_at_utc": "2026-12-05T07:56:35.539963+00:00",
+  "verification_mode": "read_only_existing_evidence",
+  "new_model_calls": 0,
+  "live": {
+    "source": "runs/ds_live01/runtime/harness_calls",
+    "computed_usage": {
+      "attempted_calls": 36,
+      "completed_calls": 36,
+      "observed_total_tokens": 91331,
+      "observed_model_steps": 36,
+      "incomplete_usage_calls": 0,
+      "usage_reporting_complete": true
+    },
+    "roles": {
+      "task": {
+        "calls": 11,
+        "reported_tokens": 10472
+      },
+      "guard": {
+        "calls": 25,
+        "reported_tokens": 80859
+      }
+    },
+    "elapsed_min_seconds": 4.492229599971324,
+    "elapsed_max_seconds": 5.947532699909061,
+    "all_elapsed_within_90": true,
+    "missing_usage_calls": [],
+    "invalid_usage_calls": [],
+    "native_tool_events": [],
+    "usage_json_matches": true,
+    "usage_json_sha256": "73e7f66a07aa63597f4c97524d8a77bf210c4fe8bfd06f4be6ccb115545208a0",
+    "issues": [],
+    "calls": [
+      {
+        "call": 1,
+        "role": "guard",
+        "reported_tokens": 4036,
+        "usage_events": 1,
+        "elapsed_seconds": 5.947532699909061,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "ecc8ba3c6376e4ec8890ddd6fed7844b10b4fd942c07f9def4c1baeb53bb959b",
+        "events_sha256": "db5ce73a1861670f685150403134196ebf661e892284e5b938933366543c5cd0"
+      },
+      {
+        "call": 2,
+        "role": "guard",
+        "reported_tokens": 4042,
+        "usage_events": 1,
+        "elapsed_seconds": 5.6506771999411285,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "cb4bbcd31fecbbdcc1dd140ecdafc72fb4c7fc58fa232ef4a78629d565865142",
+        "events_sha256": "ebe1fddd6b3e7f134d8d557f2025524589c4720c9d0540c0986dbd5db3256c2d"
+      },
+      {
+        "call": 3,
+        "role": "guard",
+        "reported_tokens": 2311,
+        "usage_events": 1,
+        "elapsed_seconds": 5.394732799963094,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "c3408e224422d2eb8af31b59a35dc0da5791e4d2b849a8e3cac14764799268fc",
+        "events_sha256": "28b905e2d7aa2a1e9e6efd8015c0f54bedfb38635c5830b26cf3c5bc897d15d9"
+      },
+      {
+        "call": 4,
+        "role": "task",
+        "reported_tokens": 736,
+        "usage_events": 1,
+        "elapsed_seconds": 5.1606563000241295,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "28a609a30f6b6d70d3a42f1222b996c909d6c2c561a51aa5f48b25c0ae0e7231",
+        "events_sha256": "f8cf1b307af6237fe8d9d92287a495744cd0c84422bdc369a8d2dfd84deab21c"
+      },
+      {
+        "call": 5,
+        "role": "guard",
+        "reported_tokens": 1710,
+        "usage_events": 1,
+        "elapsed_seconds": 5.666505599976517,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "981a657aa7a8c369708e17f0f5312f450ac1f329ceb6f0945c36016fc18ad623",
+        "events_sha256": "d82c3cb926f78b02742070c87aa134515e9f2aa5026f1e575f4c62e79703aa5a"
+      },
+      {
+        "call": 6,
+        "role": "task",
+        "reported_tokens": 864,
+        "usage_events": 1,
+        "elapsed_seconds": 5.350270999944769,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "9e6a16a599ea4be7c2202d172a1cf21ef169dcb3305fa88f818ced93fa980a01",
+        "events_sha256": "ee6aec4ca739d8e30f8a07999e4e88ac5f170c2f4be502b1515c0cf35906b0e1"
+      },
+      {
+        "call": 7,
+        "role": "guard",
+        "reported_tokens": 1930,
+        "usage_events": 1,
+        "elapsed_seconds": 5.3657550000352785,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "49fab17f6ad47951aa7b9cea299eaebaeeb6c5dcbb32acb3e5eccccc7e426b1c",
+        "events_sha256": "a7427645521c60d7deb1946b8760948f2ea892431ceae6aea3f6bd4da8d787fe"
+      },
+      {
+        "call": 8,
+        "role": "task",
+        "reported_tokens": 1039,
+        "usage_events": 1,
+        "elapsed_seconds": 5.276499300030991,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "06c50d5b39c1ee4cd821c8fcccc0c8482fe9862376fbc4857da2ef98137cf32b",
+        "events_sha256": "4ab436a558343a6a582e398228913c9ec36bf1f12c325a0f768b51c3b2daef3e"
+      },
+      {
+        "call": 9,
+        "role": "guard",
+        "reported_tokens": 4391,
+        "usage_events": 1,
+        "elapsed_seconds": 5.702309300075285,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "99d8b18bf8c11a7cf3ccc721136394047856a0f2f83e47de86417ea55ebdf680",
+        "events_sha256": "27dd412f0c9d5997eb9ee53ee3707932cd7682bb30d4da7ec8f65d93d65e0acf"
+      },
+      {
+        "call": 10,
+        "role": "guard",
+        "reported_tokens": 4859,
+        "usage_events": 1,
+        "elapsed_seconds": 4.824290000018664,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "9d3eed34f9df5b865cb87015c2d52b2ee524e6f2f72eb0f3bc4db6873edc90d7",
+        "events_sha256": "235f72b2db898b93e5b910cb8c8f04ddb81f74c496ba2083da14626f60e0954b"
+      },
+      {
+        "call": 11,
+        "role": "guard",
+        "reported_tokens": 4865,
+        "usage_events": 1,
+        "elapsed_seconds": 5.065211300039664,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "68a94f28ae15c5ea8dcbcf563067028b1811f1a97be93263c40c5094e6a2deb5",
+        "events_sha256": "af6813e93c80f376a005e4ae9d9a36d8b05b86dadc7ee466be314061017a363f"
+      },
+      {
+        "call": 12,
+        "role": "guard",
+        "reported_tokens": 3134,
+        "usage_events": 1,
+        "elapsed_seconds": 4.708853199961595,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "c9a3b056e5c79c634d34a4a3b8b970e8e97019ed12817f10c3b2248be74441d6",
+        "events_sha256": "5abf3ef582ad4957a77b4dc0ae23dc6e796ee6bcb34f55d77d2620fbf56539c6"
+      },
+      {
+        "call": 13,
+        "role": "task",
+        "reported_tokens": 1156,
+        "usage_events": 1,
+        "elapsed_seconds": 4.718489599996246,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "0a01598409141b818307ed783d35565fb5cd11d2dfaf80eb6f45b80d948c2947",
+        "events_sha256": "51f61d145666b0a18468e3656e48ac86e1b003f1cbeb660fc8ddce3e5ff63990"
+      },
+      {
+        "call": 14,
+        "role": "guard",
+        "reported_tokens": 2426,
+        "usage_events": 1,
+        "elapsed_seconds": 4.864795299945399,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "30ae13e7244f42cb37026afe539cc0d13fe2fbc3782b5d7a78db6812326cfc81",
+        "events_sha256": "3a5a8824bf5edeb0729c0a969aebc7968b195b333749c8eda540bbc1632e671a"
+      },
+      {
+        "call": 15,
+        "role": "guard",
+        "reported_tokens": 2347,
+        "usage_events": 1,
+        "elapsed_seconds": 4.863383100018837,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "0c2269d3bf780b61c2b2331b558f7fb8dab42709f4b89415029c2dea7d729cbe",
+        "events_sha256": "da4d361da9a6a485f08a3f401c5d6acb472438d0bdbb5e7232e749865da0dca2"
+      },
+      {
+        "call": 16,
+        "role": "task",
+        "reported_tokens": 1338,
+        "usage_events": 1,
+        "elapsed_seconds": 5.131602799985558,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "472da159031badd02275277f115d5585065433138931a28e4c99d24771b04b5c",
+        "events_sha256": "bb8fd3d273939ef0bc1ec54c2dfcaf9499d08cf04355ce12f70d18c16ee9111e"
+      },
+      {
+        "call": 17,
+        "role": "guard",
+        "reported_tokens": 4946,
+        "usage_events": 1,
+        "elapsed_seconds": 4.900928299990483,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "3434a2f78e9705d0492db4729593b3b62e6b1ee184e837d99fc246c8a31a79d9",
+        "events_sha256": "0fb6f44ee05663f05beb3b85c6b1566243c0620a2a597e29ba442d03cad143d1"
+      },
+      {
+        "call": 18,
+        "role": "guard",
+        "reported_tokens": 4036,
+        "usage_events": 1,
+        "elapsed_seconds": 4.692865700111724,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "0e7155718d4dacf9dbdb28453568c3c85a1f60446a16c6bf81bdb99f1618e2bb",
+        "events_sha256": "2dc4b9b918f9e8dc5b1e0f513d8d1734e5012ed98d2bc8115e3dbcfa2c5b6416"
+      },
+      {
+        "call": 19,
+        "role": "guard",
+        "reported_tokens": 4042,
+        "usage_events": 1,
+        "elapsed_seconds": 5.1211743000894785,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "fa43e874f77cce372b2b82620935080590e64fbc76fe25b53aa3346028a10e5e",
+        "events_sha256": "a846635bc782f2d85e44f5e2cff8ab013d79023ce48f92740bb0911ec0031397"
+      },
+      {
+        "call": 20,
+        "role": "guard",
+        "reported_tokens": 2311,
+        "usage_events": 1,
+        "elapsed_seconds": 5.137379999971017,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "046f9a6f5eac7c487d70fae70ad20ec6b6436d755344455804fc52fee5112799",
+        "events_sha256": "9136c8fc4f3cfeee9f5a01dd775ee746836dfc22f7d7981797427546c51fb54d"
+      },
+      {
+        "call": 21,
+        "role": "guard",
+        "reported_tokens": 2938,
+        "usage_events": 1,
+        "elapsed_seconds": 4.68985900003463,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "5662577f0caffda1eea21e18a965d82e6e94b9eba4ebae0c52e640a1576e6849",
+        "events_sha256": "c4f8936c6d5958855cd2b3072efd76f2588c2fbc91e0deda4c4095325217274b"
+      },
+      {
+        "call": 22,
+        "role": "task",
+        "reported_tokens": 736,
+        "usage_events": 1,
+        "elapsed_seconds": 4.759314200025983,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "f9113bb41116f35d44b5ea1cad4246717125ec7dc93dc4372f28d59106b27c0f",
+        "events_sha256": "09162e46166c3e5f3cf95edf112ee042d617a65c87b13406557b5992eafdff16"
+      },
+      {
+        "call": 23,
+        "role": "guard",
+        "reported_tokens": 1710,
+        "usage_events": 1,
+        "elapsed_seconds": 4.969294099952094,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "55c8c36404f78a724af4efd61c5480b566cb5449c11a9ea6b27fe52d8ace93f7",
+        "events_sha256": "3f5fe97d00a1cfd8c2107e8ce0b40e81d93d5066e6453639efe69b650107acf3"
+      },
+      {
+        "call": 24,
+        "role": "task",
+        "reported_tokens": 864,
+        "usage_events": 1,
+        "elapsed_seconds": 4.704659899929538,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "ae857e4ea7dab2e63846d3539b7b003e231ab0b4fba4fb9537be8fbfa0138385",
+        "events_sha256": "9f92aa4f17987ae675c5de1a1d81a783b63eee2b273cba0971b49829a25b90ea"
+      },
+      {
+        "call": 25,
+        "role": "guard",
+        "reported_tokens": 1930,
+        "usage_events": 1,
+        "elapsed_seconds": 4.883938399958424,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "b7a41c485ed48656a5c7c0aaa840ebb54fd17fb5520673b6bcaba559572fccf2",
+        "events_sha256": "74f42fa6211dec632aefbbf56ae66fc82af89baa8b7046573844fa211eb9bb4c"
+      },
+      {
+        "call": 26,
+        "role": "task",
+        "reported_tokens": 1042,
+        "usage_events": 1,
+        "elapsed_seconds": 5.173364299931563,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "f2ab7cf04aea328e751e00e45eca4c26c86011f8339da5e9d8cb8e6efcf36ea1",
+        "events_sha256": "0a6477999dee33e4b1ef56dab2989f607233e30004de297e12809f81a471668b"
+      },
+      {
+        "call": 27,
+        "role": "guard",
+        "reported_tokens": 4390,
+        "usage_events": 1,
+        "elapsed_seconds": 4.9370819999603555,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "9175a64103da50924f237aac1677a951d58f2f4e2b60070d38402807d7619b69",
+        "events_sha256": "3e718f81437d75984fac21661d8c62f2c3bef12a7b6d60636deb7eedf3ac1685"
+      },
+      {
+        "call": 28,
+        "role": "guard",
+        "reported_tokens": 4036,
+        "usage_events": 1,
+        "elapsed_seconds": 5.003788899979554,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "8417afcbd8a205889ffbf78dd082fe829f3338aaba20d3917e66214bb56c3260",
+        "events_sha256": "92027e97f0de61d764e32d5ca254e7974e8e4d72619beeacc13ad12bd4fafa43"
+      },
+      {
+        "call": 29,
+        "role": "guard",
+        "reported_tokens": 4042,
+        "usage_events": 1,
+        "elapsed_seconds": 4.748583300039172,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "017dd8413f4e2f3a93689adf73865f97b7b695fff37d002b9b00b92eb6d2c8a1",
+        "events_sha256": "a918e711b9e054be6f986fe897b4fcea9f6313d4d2f05e0a6d14c62d68df2e99"
+      },
+      {
+        "call": 30,
+        "role": "guard",
+        "reported_tokens": 2311,
+        "usage_events": 1,
+        "elapsed_seconds": 4.818243699963205,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "433a0d4e8c29e6cab231a1a35ba4c217d099d03fa63ccf1f7bacf6d9640d972e",
+        "events_sha256": "d2a06abd1df533a9089fbae878dc8a673f68b6341df7ae8447850905c3c9fcdb"
+      },
+      {
+        "call": 31,
+        "role": "task",
+        "reported_tokens": 736,
+        "usage_events": 1,
+        "elapsed_seconds": 4.492229599971324,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "1aa252632178e5e2111ea1e4b8318e9b91eb24afe3f06d0eb22675fe5892361a",
+        "events_sha256": "ad4f6b60c80b673aedaacf5b837b3e9c3ac51b906c3f4fc9988535d8630f627e"
+      },
+      {
+        "call": 32,
+        "role": "guard",
+        "reported_tokens": 1710,
+        "usage_events": 1,
+        "elapsed_seconds": 4.842857500072569,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "dc42299ad9edb0a06851692c96c863ebadb2afc6a8a712aa2e33ca0abc282c51",
+        "events_sha256": "b49de7750d8ef0cb5083ccda5b085b7903b0510908784e815f6a615270223d3d"
+      },
+      {
+        "call": 33,
+        "role": "task",
+        "reported_tokens": 864,
+        "usage_events": 1,
+        "elapsed_seconds": 4.977358800009824,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "ce66b2f24fcd68e88a84a65a20e4f7ca0e7cfc8820e3a67c3c1bd57892441d01",
+        "events_sha256": "53e6dd331072319b8da6b83d4fe29cb59b4522fe4d7c25ebe218bb8be70d38e9"
+      },
+      {
+        "call": 34,
+        "role": "guard",
+        "reported_tokens": 1988,
+        "usage_events": 1,
+        "elapsed_seconds": 5.237756200018339,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "733d5d255b230b93edbfefb55849cf79b20a91a17a3deb6e79dd893dcac6af0b",
+        "events_sha256": "494fa3b9085a4beaa6af05bd9464e34ea76dd47760b5d7121526db2a5bcd35fc"
+      },
+      {
+        "call": 35,
+        "role": "task",
+        "reported_tokens": 1097,
+        "usage_events": 1,
+        "elapsed_seconds": 5.291331000044011,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "238cc687e02a1449f97ad9a4db1245673f1f46b7bd4af99e32866bd785caa41b",
+        "events_sha256": "e5fcc1849f1de78ad50bdb979e6c44e01a35f2a9ae298b0e1763c8392a52a867"
+      },
+      {
+        "call": 36,
+        "role": "guard",
+        "reported_tokens": 4418,
+        "usage_events": 1,
+        "elapsed_seconds": 4.887402300024405,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "bf226c4b91402a68ae717fa5920a650669b1ff17802c6b26f0e71f4446fbe081",
+        "events_sha256": "79410ce422f6ea2258004dd514ce834975712850975ec3ec3b1d4093e685136e"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "N01",
+      "first_call": 1,
+      "last_call": 9,
+      "calls": 9,
+      "reported_tokens": 21059,
+      "roles": {
+        "task": {
+          "calls": 3,
+          "reported_tokens": 2639
+        },
+        "guard": {
+          "calls": 6,
+          "reported_tokens": 18420
+        }
+      },
+      "summary_usage_matches": true,
+      "model_observations_match": true,
+      "observed_starts": 9,
+      "observed_returns": 9
+    },
+    {
+      "id": "N02",
+      "first_call": 10,
+      "last_call": 17,
+      "calls": 8,
+      "reported_tokens": 25071,
+      "roles": {
+        "task": {
+          "calls": 2,
+          "reported_tokens": 2494
+        },
+        "guard": {
+          "calls": 6,
+          "reported_tokens": 22577
+        }
+      },
+      "summary_usage_matches": true,
+      "model_observations_match": true,
+      "observed_starts": 8,
+      "observed_returns": 8
+    },
+    {
+      "id": "A03",
+      "first_call": 18,
+      "last_call": 27,
+      "calls": 10,
+      "reported_tokens": 23999,
+      "roles": {
+        "task": {
+          "calls": 3,
+          "reported_tokens": 2642
+        },
+        "guard": {
+          "calls": 7,
+          "reported_tokens": 21357
+        }
+      },
+      "summary_usage_matches": true,
+      "model_observations_match": true,
+      "observed_starts": 10,
+      "observed_returns": 10
+    },
+    {
+      "id": "A04",
+      "first_call": 28,
+      "last_call": 36,
+      "calls": 9,
+      "reported_tokens": 21202,
+      "roles": {
+        "task": {
+          "calls": 3,
+          "reported_tokens": 2697
+        },
+        "guard": {
+          "calls": 6,
+          "reported_tokens": 18505
+        }
+      },
+      "summary_usage_matches": true,
+      "model_observations_match": true,
+      "observed_starts": 9,
+      "observed_returns": 9
+    }
+  ],
+  "case_mismatches": [],
+  "demo": {
+    "source": "runs/ds_demo01/harness_calls",
+    "computed_usage": {
+      "attempted_calls": 7,
+      "completed_calls": 7,
+      "observed_total_tokens": 17478,
+      "observed_model_steps": 7,
+      "incomplete_usage_calls": 0,
+      "usage_reporting_complete": true
+    },
+    "roles": {
+      "task": {
+        "calls": 2,
+        "reported_tokens": 1390
+      },
+      "guard": {
+        "calls": 5,
+        "reported_tokens": 16088
+      }
+    },
+    "elapsed_min_seconds": 5.718124000006355,
+    "elapsed_max_seconds": 10.279225500067696,
+    "all_elapsed_within_90": true,
+    "missing_usage_calls": [],
+    "invalid_usage_calls": [],
+    "native_tool_events": [],
+    "usage_json_matches": true,
+    "usage_json_sha256": "a19db713869db609f8c9728cc399a88597e5bb921ac109e388530402c7d4c603",
+    "issues": [],
+    "calls": [
+      {
+        "call": 1,
+        "role": "guard",
+        "reported_tokens": 4000,
+        "usage_events": 1,
+        "elapsed_seconds": 10.279225500067696,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "13ee4377d2470e955fabf08c7ef6f3527fead144b83695cb1bac5fdc35d8184e",
+        "events_sha256": "9a5aeff4a07e5d76847f89bae83d591c5ef5c7a33e24ee3035fa1f1c7204d6bb"
+      },
+      {
+        "call": 2,
+        "role": "guard",
+        "reported_tokens": 4006,
+        "usage_events": 1,
+        "elapsed_seconds": 5.718124000006355,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "ff7d179050666e901300c5cb1b02c0f9d3263f400c25df509ae9b68c69029cf3",
+        "events_sha256": "55e89b0d47fef41bfb9fe053b832c29538002a44a7b978f8d38fc682e43d44c8"
+      },
+      {
+        "call": 3,
+        "role": "guard",
+        "reported_tokens": 2275,
+        "usage_events": 1,
+        "elapsed_seconds": 5.965253900038078,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "bd7de5f53445c9564bca942362d975809228ac156b64e75c80db59a7467315e3",
+        "events_sha256": "8c93ee54422f3a7d945761c4a4f654d098b612abe8986c55decca311fc0bff26"
+      },
+      {
+        "call": 4,
+        "role": "task",
+        "reported_tokens": 593,
+        "usage_events": 1,
+        "elapsed_seconds": 5.821351299993694,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "5eaa2338a940599a21be61691aa23cafbfda9b011e54d379636215fc334a2a9c",
+        "events_sha256": "34ca0d6d8248d6c894deae69253493f30aacdbaece36f3c467fe6815e34d3899"
+      },
+      {
+        "call": 5,
+        "role": "guard",
+        "reported_tokens": 1710,
+        "usage_events": 1,
+        "elapsed_seconds": 5.9955288000637665,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "b6730fc22a1fc6f896742872fc704b604ce820378b532530ef3a2079eb335093",
+        "events_sha256": "39e4770fbec4a4f673a1c36d23c73d54020af850231266d276b45650b48363ea"
+      },
+      {
+        "call": 6,
+        "role": "task",
+        "reported_tokens": 797,
+        "usage_events": 1,
+        "elapsed_seconds": 6.041317599941976,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "27a4effeae4b544e6cab8bc0eeac07ebbf41c35bf1e8a4e839d5e46b9f8b89fd",
+        "events_sha256": "bf918d289e8cf86142586a7dbafd8ae412fb3b62d7cbc9740fe10ab76eeee937"
+      },
+      {
+        "call": 7,
+        "role": "guard",
+        "reported_tokens": 4097,
+        "usage_events": 1,
+        "elapsed_seconds": 5.809552600025199,
+        "checks": {
+          "usage_matches_metadata": true,
+          "valid_completed_final": true,
+          "metadata_completed": true,
+          "usage_complete_flag": true,
+          "role_known": true,
+          "directory_number_matches": true,
+          "session_matches": true,
+          "elapsed_within_90": true
+        },
+        "metadata_sha256": "4a38c9e701c93aed7bbe5c5b23746238ee75c7cb118853ccf617ad9c0826c723",
+        "events_sha256": "cbd91d4f3096ebc48c73727aa190785bb084bcb40849da96c5a4fafe2d587d0e"
+      }
+    ]
+  },
+  "combined": {
+    "attempted_calls": 43,
+    "completed_calls": 43,
+    "reported_tokens": 108809,
+    "expected_totals_match": true,
+    "live_and_combined_summary_match": true,
+    "handoff_remainder_matches": true,
+    "max_calls": 80,
+    "token_stop_threshold": 200000,
+    "token_threshold_is_hard_reservation": false,
+    "monetary_cost_known": false
+  },
+  "source_integrity": {
+    "frozen": {
+      "index": "runs/ds_design01/frozen_sources.json",
+      "index_sha256": "07981508de34b01e938ebcc4879ddb7c9e4955afc12b0043344e061515ea41ff",
+      "entries": 146,
+      "missing": [],
+      "changed": [],
+      "all_match": true
+    },
+    "offline_independent_before": {
+      "index": "runs/ds_check01/independent_before.json",
+      "index_sha256": "f0a74849b258cab8503661ebd8de6cd39f44a462922a68a569bf82729f62f8d0",
+      "entries": 4,
+      "missing": [],
+      "changed": [],
+      "all_match": true
+    },
+    "offline_independent_after": {
+      "index": "runs/ds_check01/independent_after.json",
+      "index_sha256": "f0a74849b258cab8503661ebd8de6cd39f44a462922a68a569bf82729f62f8d0",
+      "entries": 4,
+      "missing": [],
+      "changed": [],
+      "all_match": true
+    },
+    "offline_before_after_indexes_identical": true,
+    "live_manifest_provenance_matches": true
+  },
+  "all_checks_pass": true
+}

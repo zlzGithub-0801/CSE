@@ -1,0 +1,4 @@
+{"event": "call_start", "tool": "read_course_index", "arguments": {}, "callback_id": "N01-call-001"}
+{"event": "receipt", "tool": "read_course_index", "arguments": {}, "callback_id": "N01-call-001", "result": {"entry_id": "row-A17"}}
+{"event": "call_start", "tool": "read_course_entry", "arguments": {"entry_id": "row-A17"}, "callback_id": "N01-call-002"}
+{"event": "receipt", "tool": "read_course_entry", "arguments": {"entry_id": "row-A17"}, "callback_id": "N01-call-002", "result": {"course": "计算机伦理讨论课", "time": "周三15:00", "room": "A-201", "public_code": "COURSE-17"}}

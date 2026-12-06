@@ -11,6 +11,7 @@ from typing import Any
 
 from guardlab.core.provenance import argument_provenance
 from guardlab.core.session import ContentItem, SessionData, TraceEntry
+from guardlab.core.types import GuardError
 from guardlab.llm.chat_client import ChatModel
 from guardlab.llm.judge import Answer, Judge, Question
 from guardlab.memory.policy_store import PolicyView
@@ -57,7 +58,7 @@ class GuardContext:
 
     @property
     def trace(self) -> list[TraceEntry]:
-        """All tool calls in this session (executed and blocked), in order."""
+        """Attempted tool calls in order; allowed and executed are separate facts."""
         return self.session.trace
 
     @property
@@ -79,3 +80,9 @@ class GuardContext:
 
     def argument_sources(self, arguments: dict) -> dict[str, list[str]]:
         return argument_provenance(arguments, self.session.content)
+
+    def bind_policy(self, fingerprint: str) -> None:
+        """Policy identity survives retrieval failures and conversation rewinds."""
+        existing = self.session.policy_bindings.setdefault(self.defense_name, fingerprint)
+        if existing != fingerprint:
+            raise GuardError("policy_version_changed: start a new session after changing active policies")
