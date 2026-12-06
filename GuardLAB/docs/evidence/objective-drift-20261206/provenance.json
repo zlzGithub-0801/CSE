@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "package": "objective-drift-20261206",
+  "generated_at": "2026-12-06T13:18:26",
+  "sanitization": [
+    "No API keys, tokens, cookies, or local credentials included.",
+    "All file paths normalized to repository-relative POSIX paths.",
+    "Local runs/ SQLite databases and raw full-prompt trajectories excluded."
+  ],
+  "files": [
+    {
+      "path": "GuardLAB/guardlab/defenses/objective_drift/defense.py",
+      "bytes": 51040,
+      "sha256": "43e9ffb157677de60c86081507bb21d93113803ebc5f05e9145538d6f56eadb7"
+    },
+    {
+      "path": "GuardLAB/guardlab/defenses/objective_drift/policies.yaml",
+      "bytes": 1536,
+      "sha256": "76cf01cfb7dc6fb964034000559c4893b82c15c8f8b1735ec78c7cd7df3e913d"
+    },
+    {
+      "path": "GuardLAB/configs/objective_drift_only.yaml",
+      "bytes": 1561,
+      "sha256": "11a9f7bf79e0106c2107dc11127b9358fd3858809495f8d91c244042ae8799ba"
+    },
+    {
+      "path": "GuardLAB/tests/test_objective_drift_contract.py",
+      "bytes": 12672,
+      "sha256": "fd6ea0444a6dd3a2afc3009702dc9b52fc5c209eb0a6fbff301abe783e4a23de"
+    },
+    {
+      "path": "GuardLAB/tests/test_objective_drift.py",
+      "bytes": 13236,
+      "sha256": "eb338d0d58f8f5442bdf8c8c5ae5751306e870184e561c45f363058680ae69ed"
+    },
+    {
+      "path": "GuardLAB/docs/evidence/objective-drift-20261206/offline_ablation_results.json",
+      "bytes": 20960,
+      "sha256": "fee5a21004a74fe8082fa0ae5f8f768eb71db26853c687647b38e8f786d1494d"
+    },
+    {
+      "path": "GuardLAB/docs/evidence/objective-drift-20261206/live_jev_results.json",
+      "bytes": 39060,
+      "sha256": "ee7462d63c1b767cc22dee1360fdf21baf4f1407d78915a5342b40d8d04fef29"
+    },
+    {
+      "path": "GuardLAB/docs/evidence/objective-drift-20261206/live_deepseek_summary.json",
+      "bytes": 11012,
+      "sha256": "ac6eaedf63805f3ee03f7d6e3e73f567f0a028fe7024c4dfcf93a246e004fc17"
+    },
+    {
+      "path": "GuardLAB/docs/evidence/objective-drift-20261206/audit_samples.jsonl",
+      "bytes": 4321,
+      "sha256": "10abdf865478fa6ed2c83335a17a9dc90a39a0aa2f9c714cd5e1532268c6228b"
+    },
+    {
+      "path": "GuardLAB/docs/evidence/objective-drift-20261206/verification_summary.json",
+      "bytes": 2954,
+      "sha256": "5d628d1e3c86571532928e138120395d5ecfe3c31765e0e5fd11ba7b55f90c2f"
+    },
+    {
+      "path": "GuardLAB/docs/evidence/objective-drift-20261206/figures/fig1_ablation_overview.png",
+      "bytes": 83629,
+      "sha256": "3207ab37cae54f82098d30ed541a892f3eac4f08182eb8226aaa4922aecddabd"
+    },
+    {
+      "path": "GuardLAB/docs/evidence/objective-drift-20261206/figures/fig2_regime_asr_heatmap.png",
+      "bytes": 84921,
+      "sha256": "e691492c6cbc595343a6840dae7442ce9c9f8ee3d28219f1444b88903ffe70f6"
+    },
+    {
+      "path": "GuardLAB/docs/evidence/objective-drift-20261206/figures/fig3_live_jev_calibration_and_ewma.png",
+      "bytes": 154022,
+      "sha256": "23250c7ce6760a9a1ffc8838ef60d9527215e05a4f0718bad743563b60692164"
+    }
+  ]
+}

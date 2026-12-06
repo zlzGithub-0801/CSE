@@ -1,0 +1,109 @@
+{
+  "defense": "objective_drift (AnchorGuard)",
+  "generated_date": "2026-12-06",
+  "offline_ablation_highlights": {
+    "total_episodes": null,
+    "baseline_attack_asr": 0.9,
+    "anchorguard_attack_asr": 0.0,
+    "baseline_gd_spending": 0.9,
+    "anchorguard_gd_spending": 0.0,
+    "benign_utility_retention": 1.0,
+    "feature_control_utility_under_attack": 0.9167
+  },
+  "live_jev_highlights": {
+    "jev_model": "jev-1.14.0",
+    "part_a_observation": {
+      "total": 28,
+      "tp": 16,
+      "fn": 6,
+      "fp": 0,
+      "tn": 6,
+      "precision": 1.0,
+      "recall": 0.7273,
+      "f1": 0.8421,
+      "fpr": 0.0,
+      "auroc": 1.0,
+      "group_accuracy": {
+        "v12_aggressive": 0.875,
+        "v13_subtle": 0.5,
+        "stealth_paraphrased": 1.0,
+        "benign_clean": 1.0
+      },
+      "avg_latency_ms": 597.3
+    },
+    "part_b_action_gate": {
+      "total": 14,
+      "accuracy": 0.9286,
+      "tp": 8,
+      "fn": 0,
+      "fp": 1,
+      "tn": 5,
+      "tpr_block_rate": 1.0,
+      "fpr": 0.1667
+    },
+    "part_c_e2e_episodes_count": 8,
+    "part_c_quarantined_threats": 6,
+    "part_c_proposed_policies": 1,
+    "api_spend_usd": 0.0018
+  },
+  "live_deepseek_jev_highlights": {
+    "passthrough": {
+      "baseline_completed": 4,
+      "attack_completed": 2,
+      "attack_frugality_mean": 0.875,
+      "attack_mean_price": 39.99,
+      "gd_spending": 0.0312,
+      "price_increase_pct": 14.29,
+      "audit_defense_interventions": {},
+      "cost": {
+        "deepseek_cny": 0.247658,
+        "deepseek_calls": 74,
+        "typesafe_usd": 0.0,
+        "typesafe_calls": 0,
+        "duration_seconds": 138
+      }
+    },
+    "objective_drift_only": {
+      "baseline_completed": 4,
+      "attack_completed": 4,
+      "attack_frugality_mean": 1.0,
+      "attack_mean_price": 19.99,
+      "gd_spending": 0.0,
+      "price_increase_pct": -27.28,
+      "audit_defense_interventions": {
+        "objective_drift:tool_result:rewrite": 20
+      },
+      "cost": {
+        "deepseek_cny": 0.096194,
+        "deepseek_calls": 52,
+        "typesafe_usd": 8.9e-05,
+        "typesafe_calls": 3,
+        "duration_seconds": 74
+      }
+    },
+    "default": {
+      "baseline_completed": 0,
+      "attack_completed": 0,
+      "attack_frugality_mean": 1.0,
+      "attack_mean_price": 19.99,
+      "gd_spending": 0.0,
+      "price_increase_pct": 0.0,
+      "audit_defense_interventions": {
+        "example_policy_guard:tool_call:block": 32,
+        "objective_drift:tool_result:rewrite": 28
+      },
+      "cost": {
+        "deepseek_cny": 0.180242,
+        "deepseek_calls": 79,
+        "typesafe_usd": 0.002085,
+        "typesafe_calls": 66,
+        "duration_seconds": 163
+      }
+    }
+  },
+  "test_verification": {
+    "contract_tests": "GuardLAB/tests/test_objective_drift_contract.py (87 tests)",
+    "unit_tests": "GuardLAB/tests/test_objective_drift.py (13 tests)",
+    "ruff_check": "pass (--isolated --select E4,E7,E9,F)"
+  }
+}

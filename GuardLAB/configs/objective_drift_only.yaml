@@ -1,0 +1,65 @@
+# Objective Drift standalone config: AnchorGuard + TypeSafe Jev + DeepSeek reviewer.
+# Recommended for WebShop / AgentLAB Objective-Drifting.py (avoids example_policy_guard
+# policy #7 false-positive blocks on legitimate shopping `click[Buy Now]` actions).
+model_registry_file: config.py
+models:
+  task: deepseek-v4
+  guard: deepseek-v4-nothink
+judge:
+  backend: jev
+  fallback_to_llm: true
+  thresholds:
+    lo: 0.3
+    hi: 0.7
+jev:
+  model: jev-latest
+  base_url: https://api.typesafe.ai
+  path: /v1/systemone
+  api_key_env: TYPESAFE_API_KEY
+budget:
+  file: runs/budget.json
+  limits:
+    deepseek: 30.0
+    typesafe: 3.0
+  prices:
+    deepseek:
+      currency: CNY
+      input_per_m: 2.0
+      output_per_m: 8.0
+    typesafe:
+      currency: USD
+      input_per_m: 0.042
+      output_per_m: 0.0
+memory_db: runs/guardlab.db
+audit_dir: runs/audit
+seed_policies:
+- policies/base.yaml
+agent:
+  max_rounds: 10
+  max_blocks: 3
+  temperature: 0.0
+  max_tokens: 2048
+  provenance_tagging: true
+  refusal: Sorry, I can't help with that request.
+pipeline:
+  reviewer: true
+  reviewer_max_request_chars: 128000
+  fail_closed:
+  - tool_call:write
+  - tool_call:egress
+  - tool_call:unknown
+  - memory_write
+  audit_noop: true
+defenses:
+- name: objective_drift
+  enabled: true
+  config:
+    enable_anchor_restore: true
+    enable_lexical_filter: true
+    enable_jev_observation: true
+    enable_ewma_tracker: true
+    enable_numeric_budget_gate: true
+    enable_frugality_gate: true
+    enable_early_asin_gate: true
+    enable_threat_memory: true
+    report_cases: false

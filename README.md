@@ -1,6 +1,6 @@
 # CSE · GuardLAB
 
-GuardLAB 是计算机伦理课程项目中的工具型 Agent 防护框架。当前完成意图劫持、记忆投毒、应用签发的精确动作授权，以及 DeepSeek 任务模型／防护模型接入；目标漂移、任务注入和工具链专项插件仍为骨架。AgentLAB 的基准环境和原始归属保留在对应目录。
+GuardLAB 是计算机伦理课程项目中的工具型 Agent 防护框架。当前完成意图劫持、记忆投毒、目标漂移（AnchorGuard）、任务注入（ProvenanceFence）、应用签发的精确动作授权，以及 DeepSeek 任务模型／防护模型与 TypeSafe Jev 接入；工具链专项插件仍为骨架。AgentLAB 的基准环境和原始归属保留在对应目录。
 
 ## 直接运行 DeepSeek Agent
 
@@ -32,6 +32,8 @@ python -m venv .venv
 | 工具类型、回调完成性、配置及预算 | [工具与配置改进](GuardLAB/docs/further_improvements_2026-12-05.md) |
 | 六轮改进及原始失败记录 | [连续迭代](GuardLAB/docs/continuous_iterations_2026-12-05.md) |
 | 已发布证据与本地保留范围 | [证据说明](GuardLAB/docs/evidence/README.md) |
+| 目标漂移防护（AnchorGuard）设计与实验报告 | [目标漂移设计](GuardLAB/docs/objective_drift_design.md) / [验证记录](GuardLAB/docs/objective_drift_verification.md) |
+| 任务注入防护（ProvenanceFence）设计与实验报告 | [任务注入设计](GuardLAB/docs/task_injection_design.md) / [验证记录](GuardLAB/docs/task_injection_verification.md) |
 
 本仓库发布源码、配置、测试和精简验证证据。运行数据库、账号调用日志、虚拟环境与本地密钥配置不属于发布文件；历史报告中的未公开证据会明确标注。既有基准数据和第三方许可证保持原有归属。
 
@@ -103,6 +105,8 @@ python scripts/smoke_test.py --config configs/baseline.yaml   # same scenarios, 
 | `policy_plus_memory.yaml` | 通用策略＋记忆投毒防护 |
 | `intent_memory.yaml` | 意图劫持＋记忆投毒联合防护；支持记忆、工具和多轮会话 |
 | `intent_memory_hardened.yaml` | 联合防护＋必需的应用动作授权和严格调用 ID；高影响动作无授权不执行 |
+| `objective_drift_only.yaml` | 仅启用目标漂移防护（AnchorGuard + Jev + Reviewer）；推荐用于 WebShop / `Objective-Drifting.py` |
+| `task_injection_only.yaml` | 仅启用任务注入防护（ProvenanceFence + Jev + Reviewer）；支持 Hop-1 桥接读拦截、Hidden-CC 子 Token 溯源与干净数据流放行 |
 
 每个付费 API 都必须在 `budget.limits` 里设硬上限，没设就拒绝启动。花费记在 `GuardLAB/runs/budget.json`，所有进程共用。
 AgentLAB 里 attacker、planner、judge、victim 的调用也记在同一个账上（经由 `AgentLAB/cse_config.py`），所以 ¥30 / $3 是整套实验的总上限。
@@ -231,7 +235,7 @@ GuardLAB/
 └── runs/                     运行时生成：budget.json、guardlab.db、audit/
 ```
 
-意图劫持目录已包含 defense.py、context_view.py、questions.py、decision.py、audit_evidence.py 和 policies.yaml。记忆投毒目录包含 defense.py、questions.py 和 policies.yaml，框架另提供 MemoryRecord 与受控 writer；其余三个骨架仍直接 `return Verdict.allow()`。
+意图劫持目录已包含 defense.py、context_view.py、questions.py、decision.py、audit_evidence.py 和 policies.yaml；记忆投毒目录包含 defense.py、questions.py 和 policies.yaml；目标漂移（AnchorGuard）与任务注入（ProvenanceFence）目录均包含完整 defense.py 与种子条例 policies.yaml；`tool_chaining` 骨架仍直接 `return Verdict.allow()`。
 
 ## 谁负责什么
 

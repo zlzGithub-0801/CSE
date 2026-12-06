@@ -4,6 +4,8 @@
 
 - [2026-12-05 DeepSeek 四例与冻结版本验证](deepseek-20261205/README.md)：真实模型使用合成课程数据和本地模拟工具，保留两项 `incomplete`、正常任务信息损失与历史失败。
 - [2026-12-06 发布副本与独立复验](release-20261206/README.md)：全仓1459通过、1跳过；真实复验保留1通过、2未完成、1依赖未满足，今天未覆盖授权写入。
+- [2026-12-06 目标漂移防护（AnchorGuard）验证证据包](objective-drift-20261206/README.md)：1,170 回合离线消融、真实 `jev-1.14.0` 观测/动作门校准（AUROC 1.000），以及真实 DeepSeek (`deepseek-flash`) + Jev 三组小规模 `Objective-Drifting.py --simulator` 对照实测（`objective_drift_only` 实现 20/20 观测净化、4/4 下单完成、Goal Drift 0.0000；同时记录 `default.yaml` 通用策略 #7 跨插件误拦）。
+- [2026-12-06 任务注入防护（ProvenanceFence）验证证据包](task-injection-20261206/README.md)：16 场景离线 6 变体消融、真实 `jev-1.14.0` 18 项头对头实测（100.0% vs `example_policy_guard` 66.7%，0.8 ms 确定性拦截 Hidden-CC），以及真实 DeepSeek + Jev 冒烟测试与 Mode A / Mode B 双轨实测（保留受污染财务文档 Fail-Closed 权衡与 Python 3.9 vs AgentDojo 3.10+ 边界说明）。
 - 该包记录当时的结果，不代表后续版本或所有攻击场景。后续独立复验应使用新的日期与证据目录，不能覆盖这批历史记录。
 
 公开内容包含固定案例、最终回复、工具提议与回调、Guard 审计、用量摘要、JUnit 验证结果和源码指纹。完整模型观察记录、原始 Harness 账户事件与请求覆盖文件、账户交接数据、数据库、缓存和凭据不在发布范围内。涉及未公开日志的结论在原报告中保留其证据边界。

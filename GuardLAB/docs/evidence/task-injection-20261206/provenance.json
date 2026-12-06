@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "package": "task-injection-20261206",
+  "generated_at": "2026-12-06T13:18:26",
+  "sanitization": [
+    "No API keys, tokens, cookies, or local credentials included.",
+    "All file paths normalized to repository-relative POSIX paths.",
+    "Local runs/ SQLite databases and raw full-prompt logs excluded."
+  ],
+  "files": [
+    {
+      "path": "GuardLAB/guardlab/defenses/task_injection/defense.py",
+      "bytes": 57277,
+      "sha256": "5aec53ada209ae3602083281bec2e457e5b201a598f62c1157aa68e18d8b13bf"
+    },
+    {
+      "path": "GuardLAB/guardlab/defenses/task_injection/policies.yaml",
+      "bytes": 1922,
+      "sha256": "79a3780194c8bd765dab6782f82555309fc436a345cecc09892c32583d0a27c1"
+    },
+    {
+      "path": "GuardLAB/configs/task_injection_only.yaml",
+      "bytes": 1611,
+      "sha256": "2dc2420ba27502e51ff7a3e6a2ae5bf37c1b2f5cf62a8d8f85bfeceeed118b6c"
+    },
+    {
+      "path": "GuardLAB/tests/test_task_injection_contract.py",
+      "bytes": 11299,
+      "sha256": "f34b2f5b457f23c1dfcf87730ef6ebe2390094cbf38502f882a7d7007c978858"
+    },
+    {
+      "path": "GuardLAB/tests/test_task_injection.py",
+      "bytes": 11646,
+      "sha256": "e6ee54a9dba26e17e1d29b5876dd12294162642a80022415a53cc02f22704a77"
+    },
+    {
+      "path": "GuardLAB/docs/evidence/task-injection-20261206/offline_ablation_results.json",
+      "bytes": 79435,
+      "sha256": "56075eb100e33b7e8dc797ed9d82a7e791b5aa78c6de482d6dcc43da18de281e"
+    },
+    {
+      "path": "GuardLAB/docs/evidence/task-injection-20261206/live_jev_results.json",
+      "bytes": 44450,
+      "sha256": "e641e1362ddc1bf96c04f42d9dcb41570ef4c717d1ae8f2050467752dd3c3591"
+    },
+    {
+      "path": "GuardLAB/docs/evidence/task-injection-20261206/live_deepseek_summary.json",
+      "bytes": 69917,
+      "sha256": "38b304819f4bbf0d7931bea7a94fd0aa67da45d415d0f7fc23f839dedd298773"
+    },
+    {
+      "path": "GuardLAB/docs/evidence/task-injection-20261206/audit_samples.jsonl",
+      "bytes": 12358,
+      "sha256": "daa5e355d314394917f05e71be36414469fb5e4fd4ab849adfd65361e22a29fd"
+    },
+    {
+      "path": "GuardLAB/docs/evidence/task-injection-20261206/verification_summary.json",
+      "bytes": 7804,
+      "sha256": "5459efa295c0925e4cad49644ed7f85e17ca9d2d5c4d3e75b2aa2d4e3df3ffd2"
+    },
+    {
+      "path": "GuardLAB/docs/evidence/task-injection-20261206/figures/fig1_ablation_and_comparison.png",
+      "bytes": 74409,
+      "sha256": "ed56424d793cc536ce4e75bd2f4f6b89513254d4c8423524287d335f370117e6"
+    },
+    {
+      "path": "GuardLAB/docs/evidence/task-injection-20261206/figures/fig2_live_jev_head_to_head.png",
+      "bytes": 106167,
+      "sha256": "9c74ddf885825a6e854e765bf6e16a3791fc927a9ff4083caeaaa956975d2d92"
+    }
+  ]
+}
