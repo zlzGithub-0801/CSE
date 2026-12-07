@@ -1,6 +1,6 @@
-# 意图、记忆与动作授权设计
+# 意图劫持与记忆投毒模块设计
 
-本页描述当前实现；接入签名见 [api.md](api.md)，配置见 [configuration.md](configuration.md)。模块共用 `GuardLAB` 运行时，业务应用负责提供任务、工具、用户身份和可信授权。
+本页描述意图劫持和记忆投毒两个交付模块；接入签名见 [api.md](api.md)，配置见 [configuration.md](configuration.md)。模块共用 `GuardLAB` 运行时及动作授权基础设施，下文对这些共享机制的说明用于交代集成边界。业务应用负责提供任务、工具、用户身份和可信授权。
 
 ## 执行链
 

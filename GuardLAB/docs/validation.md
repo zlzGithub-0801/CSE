@@ -1,6 +1,6 @@
 # 验证结果与限制
 
-本页汇总意图劫持、记忆投毒、动作授权和 DeepSeek 接入的最终验证信息。小组新增模块分别见 [AnchorGuard 验证](objective_drift_verification.md) 与 [ProvenanceFence 验证](task_injection_verification.md)。
+本页汇总负责交付的意图劫持、记忆投毒两个模块的验证，以及它们使用共享动作授权、DeepSeek 接入时的兼容性与端到端结果。全仓回归用于确认与组员代码共同运行；组员模块的专项结果分别见 [AnchorGuard 验证](objective_drift_verification.md) 与 [ProvenanceFence 验证](task_injection_verification.md)。
 
 ## 2026-12-07 主仓库回归
 

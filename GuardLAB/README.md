@@ -2,7 +2,16 @@
 
 工具型 Agent 的防护运行时。应用注册工具并提供用户任务，GuardLAB 在输入、检索记忆、工具调用、工具结果、记忆写入和最终输出处执行检查。
 
-维护者先读 [公开接口](docs/api.md)，再选择 [运行配置](docs/configuration.md)。意图劫持、记忆投毒与 DeepSeek 交付的设计集中在 [architecture.md](docs/architecture.md)，验证结果集中在 [validation.md](docs/validation.md)。
+本次模块交付范围为 **意图劫持和记忆投毒**：
+
+| 负责模块 | 实现 | 配置与职责 |
+|---|---|---|
+| 意图劫持 | [intent_hijacking/](guardlab/defenses/intent_hijacking/) | `intent_only` 用于纯聊天；联合配置审查用户输入与最终输出 |
+| 记忆投毒 | [memory_poisoning/](guardlab/defenses/memory_poisoning/) | `memory_only` 或联合配置；检查记忆读写、工具结果及动作语义 |
+
+两者推荐的工具 Agent 联合入口为 `intent_memory_hardened`。GuardLAB 核心、精确动作授权和 DeepSeek 接入是使用的共享基础设施与集成支持；AnchorGuard、ProvenanceFence 是组员模块。
+
+维护者先读两模块的 [设计说明](docs/architecture.md)，再查看 [公开接口](docs/api.md) 与 [运行配置](docs/configuration.md)。接口文档包含接入所需的共享 API，验证结果集中在 [validation.md](docs/validation.md)。
 
 ## 快速开始
 
@@ -63,6 +72,6 @@ python scripts/run_deepseek_agent.py --output-dir runs/deepseek_demo
 
 ## 交付与运行数据
 
-当前意图/记忆/DeepSeek 交付不包含阶段报告、对话交接、逐次模型请求、账号事件、数据库和缓存。测试及示例的输出放在被忽略的 `runs/`；实际运行需要的会话状态、授权消耗、预算账本及审计机制仍由运行时维护。
+当前意图/记忆模块及其集成支持的交付不包含阶段报告、对话交接、逐次模型请求、账号事件、数据库和缓存。测试及示例的输出放在被忽略的 `runs/`；实际运行需要的会话状态、授权消耗、预算账本及审计机制仍由运行时维护。
 
 本次整理基于上游 `d626b6c`，保留组员的 AnchorGuard、ProvenanceFence 及其报告和证据；四种防护组合后的真实模型效果未在本次重测。旧过程材料的历史入口与已知限制见 [验证摘要](docs/validation.md)。
