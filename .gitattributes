@@ -1,4 +1,2 @@
 # Evidence hashes describe the exported bytes, independent of checkout platform.
 GuardLAB/docs/evidence/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
-# A saved diff is evidence data; its blank context lines are significant.
-GuardLAB/docs/evidence/**/*.patch -whitespace

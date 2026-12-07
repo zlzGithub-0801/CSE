@@ -1,5 +1,5 @@
 # Hardened joint profile: high-impact actions require application-issued ActionAuthorization.
-# See docs/intent_memory_hardening.md; do not mint grants from model or memory text.
+# See docs/api.md; do not mint grants from model or memory text.
 model_registry_file: config.py
 models:
   task: deepseek-v4

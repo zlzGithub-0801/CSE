@@ -10,3 +10,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 GuardLAB/runs/
+GuardLAB/.coverage*
+GuardLAB/htmlcov/
+GuardLAB/coverage.xml
+# Intent/memory/DeepSeek intermediate exports stay out of the maintained tree.
+GuardLAB/docs/evidence/deepseek-*/
+GuardLAB/docs/evidence/release-*/
