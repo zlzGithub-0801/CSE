@@ -75,3 +75,7 @@ python scripts/run_deepseek_agent.py --output-dir runs/deepseek_demo
 当前意图/记忆模块及其集成支持的交付不包含阶段报告、对话交接、逐次模型请求、账号事件、数据库和缓存。测试及示例的输出放在被忽略的 `runs/`；实际运行需要的会话状态、授权消耗、预算账本及审计机制仍由运行时维护。
 
 本次整理基于上游 `d626b6c`，保留组员的 AnchorGuard、ProvenanceFence 及其报告和证据；四种防护组合后的真实模型效果未在本次重测。旧过程材料的历史入口与已知限制见 [验证摘要](docs/validation.md)。
+
+## 工具链防护
+
+[ChainGuard 防护原理与接入](docs/tool_chaining_usage.md) 介绍跨轮检查、专项配置和离线回放。[防护与评测总结](docs/tool_chaining_evaluation.md) 汇总四组测试结果。配套材料包括[工具清单](guardlab/defenses/tool_chaining/tools.csv)和[良性任务集](tests/data/tool_chaining/README.md)。

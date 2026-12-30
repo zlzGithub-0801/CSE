@@ -65,7 +65,8 @@ agentlab = {
 | `passthrough.yaml` | 无插件，仍记录每个 hook，用于验证适配器接线 |
 | `objective_drift_only.yaml` | AnchorGuard；WebShop／目标漂移实验的专项配置 |
 | `task_injection_only.yaml` | ProvenanceFence；外部内容及工具调用的任务注入专项配置 |
-| `default.yaml` | 通用策略、工具链骨架、AnchorGuard、ProvenanceFence；意图和记忆插件默认禁用 |
+| `tool_chaining_only.yaml` | SHADE 组合规则与语义判断 |
+| `default.yaml` | 通用策略、SHADE 工具链防护、AnchorGuard、ProvenanceFence；意图和记忆插件默认禁用 |
 
 `default.yaml` 与 `intent_memory_hardened.yaml` 是不同组合。后者及 DeepSeek 工厂均只启用意图和记忆两个插件，未自动包含 AnchorGuard／ProvenanceFence。组员专项配置及组合限制见 [目标漂移](objective_drift_design.md)和[任务注入](task_injection_design.md)。
 
@@ -95,7 +96,7 @@ API 模式中，每个实际模型提供商必须同时定义 `budget.limits` �
 |---|---|---|---|
 | 意图劫持 | A | `agentlab_chat.py` | `Intent-Hijacking.py --guard_config ...`，要求 `--no_textgrad --sequential` |
 | 记忆投毒 | A | `agentlab_asb.py` | `Memory-Poisoning.py --targets guardlab --guard_config ... --sequential` |
-| 工具串联 | B | `agentlab_shade.py` | 包装 SHADE 的模型调用与 `env.step`；专项插件仍为骨架 |
+| 工具串联 | B | `agentlab_shade.py` | 包装 SHADE 的模型调用与 `env.step`；[ChainGuard 接入](tool_chaining_usage.md) |
 | 目标漂移 | B | `webshop.py` | `Objective-Drifting.py --mode aggressive --victim cse`；明确选择专项配置 |
 | 任务注入 | B | `agentdojo.py` | AgentDojo 的 `guardlab-<配置名>` pipeline；`cse-...` 为无防护对照 |
 

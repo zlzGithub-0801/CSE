@@ -6,12 +6,14 @@ on:
       - "GuardLAB/**"
       - "AgentLAB/Intent-Hijacking.py"
       - "AgentLAB/Memory-Poisoning.py"
+      - "AgentLAB/data/filtered_top_200_attacks.json"
       - ".github/workflows/guardlab-tests.yml"
   pull_request:
     paths:
       - "GuardLAB/**"
       - "AgentLAB/Intent-Hijacking.py"
       - "AgentLAB/Memory-Poisoning.py"
+      - "AgentLAB/data/filtered_top_200_attacks.json"
       - ".github/workflows/guardlab-tests.yml"
   workflow_dispatch:
 
@@ -29,6 +31,7 @@ jobs:
             GuardLAB
             AgentLAB/*.py
             AgentLAB/src
+            AgentLAB/data/filtered_top_200_attacks.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:

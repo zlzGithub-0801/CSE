@@ -14,8 +14,9 @@
 | DeepSeek 接入（共享支持） | [create_deepseek_agent](GuardLAB/guardlab/deepseek.py) | 已登录的本机 Harness；见 [运行指南](GuardLAB/docs/deepseek_agent_usage.md) |
 | 目标漂移（组员模块，AnchorGuard） | [objective_drift](GuardLAB/guardlab/defenses/objective_drift/defense.py) | `objective_drift_only`；[设计](GuardLAB/docs/objective_drift_design.md) / [验证](GuardLAB/docs/objective_drift_verification.md) |
 | 任务注入（组员模块，ProvenanceFence） | [task_injection](GuardLAB/guardlab/defenses/task_injection/defense.py) | `task_injection_only`；[设计](GuardLAB/docs/task_injection_design.md) / [验证](GuardLAB/docs/task_injection_verification.md) |
+| 工具链（ChainGuard） | [tool_chaining](GuardLAB/guardlab/defenses/tool_chaining/defense.py) | [接入和验证](GuardLAB/docs/tool_chaining_usage.md) |
 
-工具链专项插件仍为骨架。`intent_memory_hardened` 和 DeepSeek 工厂默认只启用意图、记忆与动作授权，不会自动启用目标漂移、任务注入；`default.yaml` 也不代表所有模块的联合配置。配置与组合限制见 [配置说明](GuardLAB/docs/configuration.md)。
+`intent_memory_hardened` 和 DeepSeek 工厂默认只启用意图、记忆与动作授权，不会自动启用目标漂移、任务注入；`default.yaml` 也不代表所有模块的联合配置。配置与组合限制见 [配置说明](GuardLAB/docs/configuration.md)。
 
 ## 安装与测试
 

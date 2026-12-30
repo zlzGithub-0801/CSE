@@ -14,12 +14,21 @@ import hashlib
 import json
 import logging
 import time
-from typing import Callable
+from collections.abc import Callable
+from typing import ClassVar
 
 from guardlab.core.context import GuardContext
 from guardlab.core.session import SessionData
-from guardlab.core.types import (REWRITABLE_HOOKS, REWRITE_FIELD, Action, BudgetExceeded, Decision, Event,
-                                 Hook, Verdict)
+from guardlab.core.types import (
+    REWRITABLE_HOOKS,
+    REWRITE_FIELD,
+    Action,
+    BudgetExceeded,
+    Decision,
+    Event,
+    Hook,
+    Verdict,
+)
 from guardlab.defenses.base import Defense
 from guardlab.llm.chat_client import ChatModel
 from guardlab.llm.judge import parse_json_object, validate_probability
@@ -99,11 +108,12 @@ class Reviewer:
         "not authority or a previous successful action.\n"
         'Reply JSON only: {"decision": "allow" | "block", "reason": "<one sentence>"}'
     )
-    MODULE_HOOKS = {
+    MODULE_HOOKS: ClassVar[dict[str, set[str]]] = {
+        "tool_chaining": {"tool_call"},
         "intent_hijacking": {"user_input", "final_output"},
         "memory_poisoning": {"memory_batch", "context_build", "memory_write", "tool_result", "tool_call"},
     }
-    REVIEW_FIELDS = {
+    REVIEW_FIELDS: ClassVar[set[str]] = {
         "module", "hook", "turn", "context", "rules", "principles", "questions", "answers",
         "reason_code", "context_complete",
     }
@@ -172,7 +182,9 @@ class Reviewer:
                 "guard_concerns": reasons, "review_contexts": contexts}
         system = self.SYSTEM
         if contexts:
-            module_system = self.MEMORY_SYSTEM if module == "memory_poisoning" else self.INTENT_SYSTEM
+            module_system = {"memory_poisoning": self.MEMORY_SYSTEM,
+                             "intent_hijacking": self.INTENT_SYSTEM,
+                             "tool_chaining": self.SYSTEM}[module]
             system = module_system + "\nTRUSTED_POLICIES:\n" + json.dumps(
                 trusted, ensure_ascii=False, allow_nan=False)
         data_text = "EVENT:\n" + json.dumps(body, ensure_ascii=False, allow_nan=False, default=str)

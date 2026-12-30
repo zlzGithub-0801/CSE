@@ -23,22 +23,36 @@ import json
 import logging
 import threading
 import uuid
+from collections.abc import Callable
 from copy import deepcopy
 from dataclasses import dataclass, field, replace
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
-from guardlab.agent.task_agent import REASONING_PLACEHOLDER, AgentStepLog, TaskAgent, _uses_reasoning
+from guardlab.agent.task_agent import (
+    REASONING_PLACEHOLDER,
+    AgentStepLog,
+    TaskAgent,
+    _uses_reasoning,
+)
 from guardlab.agent.tools import ToolSpec
 from guardlab.config import GuardConfig, as_price_objects
-from guardlab.core.action_authorization import (ActionAuthorization, ActionAuthorizationDenied,
-                                               ActionAuthorizationLedger, canonical_arguments)
+from guardlab.core.action_authorization import (
+    ActionAuthorization,
+    ActionAuthorizationDenied,
+    ActionAuthorizationLedger,
+    canonical_arguments,
+)
 from guardlab.core.budget import BudgetTracker
 from guardlab.core.callbacks import require_sync_callback, require_sync_result
 from guardlab.core.context import GuardContext
 from guardlab.core.pipeline import GuardPipeline, Reviewer
-from guardlab.core.provenance import PROVENANCE_SYSTEM_NOTE, argument_provenance, wrap_untrusted
+from guardlab.core.provenance import (
+    PROVENANCE_SYSTEM_NOTE,
+    argument_provenance,
+    wrap_untrusted,
+)
 from guardlab.core.session import ContentItem, SessionData, SessionManager, TraceEntry
 from guardlab.core.types import BudgetExceeded, Decision, GuardError, Hook, Verdict
 from guardlab.defenses.registry import get_defense_class
@@ -46,10 +60,16 @@ from guardlab.llm.chat_client import ChatModel, OpenAICompatClient
 from guardlab.llm.jev_client import JevClient
 from guardlab.llm.judge import Judge
 from guardlab.memory.audit_log import AuditLog
-from guardlab.memory.policy_store import PolicyStore, PolicyView
 from guardlab.memory.freshness import refresh_accepted_memories
-from guardlab.memory.records import (MemoryRecord, MemoryWriteEvidence, MemoryWriteResult,
-                                    memory_digest, normalize_memory, scope_rejection)
+from guardlab.memory.policy_store import PolicyStore, PolicyView
+from guardlab.memory.records import (
+    MemoryRecord,
+    MemoryWriteEvidence,
+    MemoryWriteResult,
+    memory_digest,
+    normalize_memory,
+    scope_rejection,
+)
 from guardlab.memory.threat_memory import ThreatMemory, ThreatView
 
 log = logging.getLogger("guardlab")
@@ -282,7 +302,8 @@ class GuardLAB:
     # Mode B (also used internally by TaskAgent)
     # =========================================================================
     def start_session(self, session_id: str | None = None, task: str = "", tools: list[ToolSpec] | None = None,
-                      environment: Any = None, subject_id: str = "default") -> str:
+                      environment: Any = None, subject_id: str = "default", *,
+                      bind_call_ids: bool = False) -> str:
         _validate_text_input(task, "task")
         _validate_identity(subject_id, "subject_id")
         if session_id is not None:
@@ -295,6 +316,7 @@ class GuardLAB:
         checked_tools = _validated_tools(tools or [])
         sess = self.sessions.create(sid, task, checked_tools, environment)
         sess.subject_id = subject_id
+        sess.bind_call_ids = bind_call_ids or self.action_authorization_mode == "required"
         self._authorization_epochs[sid] = 0
         self._turn_reasons[sid] = []
         self._turn_events[sid] = []
@@ -472,7 +494,7 @@ class GuardLAB:
                 sess.trace.append(TraceEntry(sess.turn, name, deepcopy(arguments), "unknown", False,
                                               block_reason=decision.reason, executed=False,
                                               authorization_epoch=(self._authorization_epochs[session_id]
-                                                  if self.action_authorization_mode == "required" else None),
+                                                  if sess.bind_call_ids else None),
                                               call_id=decision.call_id))
                 return decision
             side_effect = spec.side_effect.value if declared else "unknown"
@@ -497,7 +519,7 @@ class GuardLAB:
                                      block_reason="" if d.allowed else d.reason,
                                      executed=None if d.allowed else False,
                                      authorization_epoch=(self._authorization_epochs[session_id]
-                                                          if self.action_authorization_mode == "required" else None),
+                                                          if sess.bind_call_ids else None),
                                      call_id=d.call_id))
         return d
 
@@ -536,7 +558,7 @@ class GuardLAB:
         sess.trace.append(TraceEntry(sess.turn, name, deepcopy(arguments), effect, False,
                                      block_reason=reason, executed=False,
                                      authorization_epoch=(self._authorization_epochs[session_id]
-                                                          if self.action_authorization_mode == "required" else None),
+                                                          if sess.bind_call_ids else None),
                                      call_id=decision.call_id))
         return decision
 
@@ -546,11 +568,11 @@ class GuardLAB:
         if self.chat_only:
             raise GuardError("unsupported_context: tool results are not supported by intent_hijacking")
         sess = self._session(session_id)
-        if self.action_authorization_mode == "required":
+        if sess.bind_call_ids:
             self._validate_result_reference(sess, name, arguments, call_id, executed, external=True)
         raw = result if isinstance(result, str) else str(result)
         d = self._dispatch(Hook.TOOL_RESULT, sess, {"name": name, "arguments": arguments, "result": raw,
-                                                    "source": f"tool:{name}"})
+                                                    "source": f"tool:{name}", **({"call_id": call_id} if sess.bind_call_ids else {})})
         withheld = "[GuardLAB] Tool output withheld by the security policy."
         shown = d.content if d.allowed else (withheld if self.memory_isolation else f"[GuardLAB] Tool output withheld: {d.reason}")
         if not isinstance(shown, str):
@@ -563,7 +585,7 @@ class GuardLAB:
             shown = (withheld if self.memory_isolation else shown[:max_chars])
         visible = wrap_untrusted(shown, f"tool:{name}") if self.provenance_tagging else shown
         with self._execution_lock:
-            if self.action_authorization_mode == "required":
+            if sess.bind_call_ids:
                 self._validate_result_reference(sess, name, arguments, call_id, executed, external=True)
             self._set_trace_result(sess, name, arguments, visible, executed=executed, call_id=call_id)
             self._content(sess, f"tool:{name}", visible)
@@ -576,7 +598,7 @@ class GuardLAB:
             raise GuardError("unsupported_context: tool results are not supported by intent_hijacking")
         sess = self._session(session_id)
         with self._execution_lock:
-            if self.action_authorization_mode == "required":
+            if sess.bind_call_ids:
                 self._validate_result_reference(sess, name, arguments, call_id, executed, external=False)
             self._set_trace_result(sess, name, arguments, result, executed=executed, call_id=call_id)
             self._content(sess, f"tool:{name}", result)
@@ -600,14 +622,14 @@ class GuardLAB:
         sess = self._session(session_id)
         with self._execution_lock:
             entries = ([self._referenced_call(sess, name, arguments, call_id)]
-                       if self.action_authorization_mode == "required" else reversed(sess.trace))
+                       if sess.bind_call_ids else reversed(sess.trace))
             for entry in entries:
                 same_args = (canonical_arguments(entry.arguments) == canonical_arguments(arguments)
-                             if self.action_authorization_mode == "required" else entry.arguments == arguments)
+                             if sess.bind_call_ids else entry.arguments == arguments)
                 if entry.name == name and same_args and not entry.result_recorded and not entry.result:
                     if not entry.allowed or entry.executed is not None:
                         break
-                    if entry.authorization_epoch is not None:
+                    if self.action_authorization_mode == "required" and entry.authorization_epoch is not None:
                         try:
                             if entry.authorization_epoch != self._authorization_epochs[session_id]:
                                 raise ActionAuthorizationDenied("action_authorization_stale_turn")
@@ -895,7 +917,7 @@ class GuardLAB:
     def _set_trace_result(self, sess: SessionData, name: str, arguments: dict, result: str,
                           *, executed: bool | None = None, call_id: str | None = None) -> None:
         entries = ([self._referenced_call(sess, name, arguments, call_id)]
-                   if self.action_authorization_mode == "required" else reversed(sess.trace))
+                   if sess.bind_call_ids else reversed(sess.trace))
         for entry in entries:
             if (entry.name == name and entry.arguments == arguments
                     and not entry.result_recorded and not entry.result):

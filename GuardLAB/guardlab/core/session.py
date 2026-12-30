@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import threading
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -47,8 +48,10 @@ class SessionData:
     content: list[ContentItem] = field(default_factory=list)
     plugin_state: dict[str, dict] = field(default_factory=dict)
     closed: bool = False
+    bind_call_ids: bool = False  # Require Guard-issued IDs for executor and result callbacks.
     subject_id: str = "default"  # application-supplied identity; never derived from memory text
     retrieved_memories: list[dict] = field(default_factory=list)
+    rollback_check: Callable[[SessionData, SessionData], None] | None = None
     policy_bindings: dict[str, str] = field(default_factory=dict)
 
 
@@ -86,12 +89,15 @@ class SessionManager:
             snap = self._snapshots[session_id].get(turn)
             if snap is None:
                 return
+            current = self._sessions[session_id]
+            if current.rollback_check:
+                current.rollback_check(current, snap)
             restored = self._copy(snap)
             # environment / tool executors are live objects; never deep-copied, keep current.
-            restored.environment = self._sessions[session_id].environment
-            restored.tools = self._sessions[session_id].tools
+            restored.environment = current.environment
+            restored.tools = current.tools
             # Security policy is bound to the session, not to a retry branch.
-            restored.policy_bindings = dict(self._sessions[session_id].policy_bindings)
+            restored.policy_bindings = dict(current.policy_bindings)
             self._sessions[session_id] = restored
             for t in [t for t in self._snapshots[session_id] if t > turn]:
                 del self._snapshots[session_id][t]
